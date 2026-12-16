@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Dashbord – varetelling Tungesvik Bygg</title>
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light;
+  --bg:#F2F2F7;--card:#fff;--txt:#1C1C1E;--txt2:#636366;--muted:#8A8A8E;--line:rgba(60,60,67,.12);--sep:rgba(60,60,67,.18);
+  --fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.07);
+  --acc:#EE5833;--acc-d:#CF431C;--acc-t:rgba(238,88,51,.12);
+  --bar:#EE5833;--grid:rgba(60,60,67,.10);
+  --good:#0aac23;--good-t:rgba(10,172,35,.13);--good-txt:#0B7A1F;
+  --warning:#fbb315;--warning-t:rgba(251,179,21,.20);--warning-txt:#8A5A00;
+  --critical:#dc3c3d;--critical-t:rgba(220,60,61,.12);--critical-txt:#B42324;
+  --info:#0060CC;--info-t:rgba(0,122,255,.10);
+  --r:16px;--sh:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;
+  --bg:#000;--card:#1C1C1E;--txt:#F2F2F7;--txt2:#AEAEB2;--muted:#8E8E93;--line:rgba(84,84,88,.45);--sep:rgba(84,84,88,.65);
+  --fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.14);
+  --acc:#F2602F;--acc-d:#FF7A4D;--acc-t:rgba(242,96,47,.18);--bar:#F2602F;--grid:rgba(235,235,245,.10);
+  --good-t:rgba(10,172,35,.22);--good-txt:#4CD964;--warning-t:rgba(251,179,21,.20);--warning-txt:#FFD25E;
+  --critical-t:rgba(220,60,61,.22);--critical-txt:#FF7A7B;--info:#64A8FF;--info-t:rgba(10,132,255,.18);--sh:none}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:var(--acc-d)}
+button,input{font:inherit;color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--acc-t);outline-offset:2px;border-radius:6px}
+
+/* topp */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid var(--sep)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 20px calc(10px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top-in img{height:30px;width:auto;display:block}
+.top-t{flex:1;min-width:200px}
+.top-t b{display:block;font-size:17px;letter-spacing:-.02em}
+.top-t span{font-size:13px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--fill2);color:var(--txt2);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:puls 2.4s infinite}
+.live.feil{background:var(--critical-t);color:var(--critical-txt)}.live.feil i{background:var(--critical);animation:none}
+.live.hentar i{background:var(--warning)}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(10,172,35,.45)}70%{box-shadow:0 0 0 8px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
+@media (prefers-reduced-motion: reduce){.live i{animation:none}.ny{animation:none!important}}
+.btn{border:0;border-radius:999px;padding:8px 16px;background:var(--fill);font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.btn:hover{background:var(--sep)}
+.btn.pri{background:var(--txt);color:var(--bg)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+main{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
+.grid{display:grid;gap:16px}
+.g-hero{grid-template-columns:1.25fr 1fr}
+.g-2{grid-template-columns:1.5fr 1fr}
+.g-2b{grid-template-columns:1fr 1fr}
+@media (max-width:980px){.g-hero,.g-2,.g-2b{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;min-width:0}
+.card h2{font-size:17px;margin:0 0 2px;letter-spacing:-.02em}
+.card .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+section{margin-top:16px}
+.seksjon-t{font-size:22px;letter-spacing:-.025em;margin:30px 0 4px}
+.seksjon-s{color:var(--muted);font-size:14px;margin:0 0 6px}
+
+/* hovudtal */
+.hero{display:flex;flex-direction:column;gap:22px}
+.hero .lbl{font-size:14px;color:var(--txt2);font-weight:600}
+.hero .tal{font-size:clamp(44px,6.2vw,72px);font-weight:750;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.hero .tal small{font-size:.38em;font-weight:650;letter-spacing:-.01em;color:var(--txt2);margin-left:6px}
+.hero .note{font-size:13px;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:.5px solid var(--sep);padding-top:14px}
+.kpi div{padding:0 12px;border-left:.5px solid var(--sep)}
+.kpi div:first-child{padding-left:0;border-left:0}
+.kpi b{display:block;font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--muted)}
+@media (max-width:560px){.kpi{grid-template-columns:1fr 1fr;row-gap:12px}.kpi div:nth-child(3){padding-left:0;border-left:0}}
+
+/* framdrift */
+.prog .big{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.prog .big b{font-size:40px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.prog .big span{color:var(--muted);font-size:15px}
+.meter{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;background:var(--fill2)}
+.meter i{display:block;height:100%}
+.m-ferdig{background:var(--good)}.m-pab{background:var(--warning)}.m-ikkje{background:var(--fill)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--txt2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.omr{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.omr-r{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;font-size:14px;padding:6px 0}
+.omr .hbar{height:14px;border-radius:7px}
+.omr-r .n{color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.omr-r .v{font-variant-numeric:tabular-nums;font-size:13px;color:var(--txt2);text-align:right;min-width:92px}
+.hbar{height:10px;border-radius:5px;background:var(--fill2);position:relative;overflow:hidden}
+.hbar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--bar)}
+
+/* straumen */
+.feed{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto}
+.feed li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:.5px solid var(--line)}
+.feed li:first-child{border-top:0}
+.feed .tid{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feed .nm{min-width:0}
+.feed .nm b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .nm span{font-size:12.5px;color:var(--muted)}
+.feed .kr{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.feed .kr span{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.ny{animation:nyBlink 2.2s ease-out}
+@keyframes nyBlink{0%{background:var(--acc-t)}100%{background:transparent}}
+.kode{display:inline-block;font-weight:700;font-size:11.5px;padding:1px 6px;border-radius:5px;background:var(--fill);color:var(--txt);margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.c-ukur{background:rgba(124,58,237,.12);color:#6D28D9}
+.c-ny{background:var(--info-t);color:var(--info)}
+.c-pris{background:var(--critical-t);color:var(--critical-txt)}
+@media (prefers-color-scheme: dark){.c-ukur{background:rgba(167,139,250,.2);color:#C4B5FD}}
+
+/* tellarar */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:.5px solid var(--sep)}
+td{padding:9px 8px;border-bottom:.5px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pers{display:flex;align-items:center;gap:10px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--fill);flex:0 0 auto}
+.av.aktiv{background:var(--good-t);color:var(--good-txt)}
+.pers small{display:block;font-size:12px;color:var(--muted)}
+
+/* søylediagram */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--muted);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:var(--txt);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s}
+.tip.vis{opacity:1}
+.tip b{font-weight:700}
+
+/* seksjonsrutenett */
+.omr-blokk+.omr-blokk{margin-top:16px}
+.omr-blokk h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.tile{border-radius:12px;padding:10px 12px;background:var(--fill2);border-left:4px solid var(--fill);min-width:0}
+.tile.st-ferdig{border-left-color:var(--good);background:var(--good-t)}
+.tile.st-pab{border-left-color:var(--warning);background:var(--warning-t)}
+.tile .t1{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.tile .t1 b{font-size:14px}
+.tile .st{font-size:11.5px;font-weight:650;white-space:nowrap}
+.st-ferdig .st{color:var(--good-txt)}.st-pab .st{color:var(--warning-txt)}.st-ikkje .st{color:var(--muted)}
+.tile .nm{font-size:12.5px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .t2{font-size:12.5px;color:var(--txt2);margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .andre{font-size:12px;color:var(--info);font-weight:600;margin-top:3px}
+
+/* drift og tryggleik */
+.sjekk{list-style:none;margin:0;padding:0}
+.sjekk li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 0;border-top:.5px solid var(--line)}
+.sjekk li:first-child{border-top:0}
+.ik{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.ik.ok{background:var(--good-t);color:var(--good-txt)}
+.ik.ad{background:var(--warning-t);color:var(--warning-txt)}
+.ik.feil{background:var(--critical-t);color:var(--critical-txt)}
+.ik.info{background:var(--fill);color:var(--txt2)}
+.sjekk b{font-size:14.5px}
+.sjekk p{margin:2px 0 0;font-size:13px;color:var(--txt2)}
+.sjekk p.liten{font-size:12.5px;color:var(--muted)}
+.steg{margin:0;padding-left:20px;font-size:14px}
+.steg li{margin:0 0 10px}
+.steg li b{display:block}
+.steg li span{color:var(--txt2);font-size:13.5px}
+.dev{font-size:13px}
+.dev td{padding:7px 8px}
+.gammal{color:var(--muted)}
+
+/* oppsett */
+.oppsett{max-width:620px;margin:40px auto}
+.oppsett label{display:block;font-size:13px;font-weight:600;color:var(--txt2);margin:12px 0 4px}
+.oppsett input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid transparent;background:var(--fill2);font-size:16px}
+.oppsett input:focus{outline:0;background:var(--card);border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-t)}
+.banner{border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+.banner.feil{background:var(--critical-t);color:var(--critical-txt)}
+.banner.ad{background:var(--warning-t);color:var(--warning-txt)}
+.tom{color:var(--muted);font-size:14px;padding:18px 0;text-align:center}
+footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <picture><source srcset="logo-mork.svg" media="(prefers-color-scheme: dark)"><img src="logo.svg" alt="Tungesvik Bygg"></picture>
+  <div class="top-t"><b id="tittel">Varetelling – dashbord</b><span id="undertittel">Hentar data …</span></div>
+  <span class="live hentar" id="live" role="status" aria-live="polite"><i></i><span id="live-t">Hentar …</span></span>
+  <button class="btn" id="oppdater">Oppdater no</button>
+</div></header>
+<main id="main"><div class="tom">Hentar data frå GitHub …</div></main>
+<footer id="fot"></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Dashbord for varetellinga til Tungesvik Bygg.
+   Les berre (aldri skriv) frå det private data-repoet via GitHub-API-et.
+   Oppsettet (eigar, repo, nøkkel) blir henta frå teljeappen i same nettlesar,
+   eller frå ei koplingslenkje / felt du fyller ut sjølv. Ingen data i dette repoet.
+   ===================================================================== */
+const OPPDATER_MS = 60000, TREIG_MS = 10 * 60000, AKTIV_MIN = 20;
+const PLAN_TELJE = {reol:'Reol', hylle:'Hylle', pallreol:'Pallreol', benk:'Benk', kjol:'Kjøl/frys', kasse:'Kasse/disk', sone:'Sone', hems:'Hems', overbygg:'Overbygg', rom:'Rom'};
+const EIN = {m:'lm', m2:'m²'};
+const K = {gh:'tbd-github', tok:'tbd-token', tell:'tbd-telling'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf2 = new Intl.NumberFormat('nb-NO', {minimumFractionDigits:2, maximumFractionDigits:2});
+const nf0 = new Intl.NumberFormat('nb-NO', {maximumFractionDigits:0});
+const nfq = new Intl.NumberFormat('nb-NO', {maximumFractionDigits:3});
+const kr = x => nf2.format(Math.round((x || 0) * 100) / 100);
+const krRund = x => nf0.format(Math.round(x || 0));
+const qty = x => nfq.format(x || 0);
+const einT = e => EIN[e] || e || 'stk';
+const num = v => { if (typeof v === 'number') return v; const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const natCmp = (a, b) => String(a).localeCompare(String(b), 'nb', {numeric:true});
+const klokke = d => d ? new Date(d).toLocaleTimeString('nb-NO', {hour:'2-digit', minute:'2-digit'}) : '–';
+const dato = d => d ? new Date(d).toLocaleDateString('nb-NO', {day:'numeric', month:'short'}) : '–';
+const datoKl = d => { if (!d) return '–'; const t = new Date(d), i = new Date(); return t.toDateString() === i.toDateString() ? 'i dag ' + klokke(d) : dato(d) + ' ' + klokke(d); };
+const sidan = d => { if (!d) return ''; const t = typeof d === 'number' ? d : Date.parse(d); if (!t) return ''; const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'akkurat no'; if (m < 60) return `for ${m} min sidan`; const h = Math.floor(m / 60); if (h < 24) return `for ${h} t ${m % 60} min sidan`; return `for ${Math.floor(h / 24)} døgn sidan`; };
+const forbokstavar = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const fornamn = n => String(n || '').split(' ')[0];
+function lsJSON(k){ try{ const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); }catch(e){ return null; } }
+function lsRaw(k){ try{ const v = localStorage.getItem(k); if (!v) return ''; try{ const p = JSON.parse(v); return typeof p === 'string' ? p : v; }catch(e){ return v; } }catch(e){ return ''; } }
+
+/* ---------- oppsett ---------- */
+function frKopleLenkje(str){
+  const m = /[#?&]kople=([A-Za-z0-9_\-+/=]+)/.exec(String(str || '')); if (!m) return null;
+  try{ const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); const p = JSON.parse(decodeURIComponent(escape(b))); return p && p.o && p.r ? p : null; }catch(e){ return null; }
+}
+function cfg(){
+  const eigen = lsJSON(K.gh), app = lsJSON('tb-github');
+  const c = eigen && eigen.owner ? {...eigen, kjelde:'dashbord'} : (app && app.owner ? {...app, kjelde:'app'} : null);
+  if (!c) return null;
+  const tok = c.kjelde === 'dashbord' ? lsRaw(K.tok) : lsRaw('tb-gh-token');
+  return tok ? {branch:'main', dir:'data', ...c, tok} : null;
+}
+(function lesLenkje(){
+  const p = frKopleLenkje(location.search + location.hash);
+  if (!p) return;
+  try{ localStorage.setItem(K.gh, JSON.stringify({owner:p.o, repo:p.r, branch:p.b || 'main', dir:p.d || 'data'})); if (p.t) localStorage.setItem(K.tok, p.t); if (p.id) localStorage.setItem(K.tell, JSON.stringify(String(p.id))); }catch(e){}
+  history.replaceState(null, '', location.pathname);
+})();
+
+/* ---------- GitHub (berre lesing) ---------- */
+const S = {filer:{}, kvote:null, kvoteMax:null, sist:null, feil:'', repo:null, runs:null, issues:null, treig:0, commits:[], tellingar:[], telling:null, forrigeIds:null, nyeIds:new Set(), hentar:false};
+function api(c, sti){ return `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${sti}`; }
+async function gh(c, sti, raw){
+  const u = api(c, sti);
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
+  let r;
+  try{ r = await fetch(u + (u.includes('?') ? '&' : '?') + '_=' + Date.now(), {cache:'no-store', signal:ctl.signal, headers:{Authorization:'Bearer ' + c.tok, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json'}}); }
+  catch(e){ throw new Error(e.name === 'AbortError' ? 'GitHub svarte ikkje (dårleg nett?)' : 'Ikkje kontakt med GitHub (nett?)'); }
+  finally{ clearTimeout(tm); }
+  const rem = r.headers.get('x-ratelimit-remaining'), lim = r.headers.get('x-ratelimit-limit');
+  if (rem != null){ S.kvote = +rem; S.kvoteMax = +lim; }
+  return r;
+}
+async function ghJSON(c, sti){
+  const r = await gh(c, sti);
+  if (!r.ok){ const e = new Error(r.status === 401 ? 'Nøkkelen er ugyldig eller utgått' : r.status === 404 ? 'Fann ikkje repoet (eller nøkkelen har ikkje tilgang)' : `GitHub svarte ${r.status}`); e.status = r.status; throw e; }
+  return r.json();
+}
+async function hentFil(c, sti){
+  const r = await gh(c, `/contents/${sti.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(c.branch)}`, true);
+  if (!r.ok) throw new Error(`Kunne ikkje lese ${sti} (${r.status})`);
+  return JSON.parse(await r.text());
+}
+async function iParallell(liste, n, fn){ const ut = []; let i = 0; await Promise.all(Array.from({length:Math.min(n, liste.length)}, async () => { while (i < liste.length){ const j = i++; ut[j] = await fn(liste[j]); } })); return ut; }
+
+async function hent(){
+  const c = cfg(); if (!c) return visOppsett();
+  if (S.hentar) return; S.hentar = true; setLive('hentar');
+  try{
+    if (!S.repo || Date.now() - S.treig > TREIG_MS) S.repo = await ghJSON(c, '');
+    const tre = await ghJSON(c, `/git/trees/${encodeURIComponent(c.branch)}?recursive=1`);
+    const dir = c.dir.replace(/\/$/, '') + '/';
+    const alle = (tre.tree || []).filter(e => e.type === 'blob' && e.path.startsWith(dir) && /\.json$/i.test(e.path));
+    S.tellingar = [...new Set(alle.map(e => (/^.*\/telling-([^/]+)\//.exec(e.path) || [])[1]).filter(Boolean))].sort(natCmp);
+    const onskt = lsJSON(K.tell) || lsJSON('tb-aktiv');
+    S.telling = S.tellingar.includes(String(onskt)) ? String(onskt) : S.tellingar[S.tellingar.length - 1] || null;
+    const trengst = alle.filter(e => e.path === dir + 'vareliste.json' || e.path === dir + 'plan.json' || (S.telling && e.path.startsWith(`${dir}telling-${S.telling}/`)));
+    const nyeSti = new Set(trengst.map(e => e.path));
+    for (const p in S.filer) if (!nyeSti.has(p)) delete S.filer[p];
+    const endra = trengst.filter(e => !S.filer[e.path] || S.filer[e.path].sha !== e.sha);
+    await iParallell(endra, 6, async e => { S.filer[e.path] = {sha:e.sha, json:await hentFil(c, e.path)}; });
+    S.commits = await ghJSON(c, `/commits?sha=${encodeURIComponent(c.branch)}&per_page=20`).catch(() => S.commits);
+    if (!S.runs || Date.now() - S.treig > TREIG_MS){
+      S.treig = Date.now();
+      S.runs = await ghJSON(c, '/actions/workflows/backup.yml/runs?per_page=5').then(j => ({ok:true, liste:j.workflow_runs || []})).catch(e => ({ok:false, status:e.status, msg:e.message}));
+      S.issues = await ghJSON(c, '/issues?state=open&labels=backup-varsel&per_page=10').then(j => ({ok:true, liste:j})).catch(e => ({ok:false, status:e.status, msg:e.message}));
+    }
+    S.feil = ''; S.sist = new Date();
+  }catch(e){ S.feil = e.message || String(e); }
+  S.hentar = false;
+  teikn();
+}
+
+/* ---------- samanslåing (same reglar som appen) ---------- */
+const nyast = (a, b) => !a ? b : !b ? a : String(b.updatedAt || '') > String(a.updatedAt || '') ? b : a;
+function rekn(){
+  const c = cfg(), dir = c.dir.replace(/\/$/, '') + '/';
+  const vl = (S.filer[dir + 'vareliste.json'] || {}).json || {items:{}};
+  const plan = (S.filer[dir + 'plan.json'] || {}).json || null;
+  const cat = {...(vl.items || {})};
+  const linjer = {}, status = {}, tellarar = {}, einingar = {};
+  let meta = null, avslutta = null;
+  const pre = `${dir}telling-${S.telling}/`;
+  for (const p in S.filer){
+    if (!p.startsWith(pre)) continue;
+    const j = S.filer[p].json || {}, namn = p.slice(pre.length);
+    if (j.eining && j.eining !== 'nullstill'){
+      const d = einingar[j.eining] || (einingar[j.eining] = {id:j.eining, av:'', skrive:'', filer:0});
+      d.filer++; if (String(j.skrive || '') > d.skrive){ d.skrive = j.skrive || ''; d.av = j.av || d.av; }
+    }
+    if (namn.startsWith('_meta__')){
+      meta = nyast(meta, j.meta); avslutta = nyast(avslutta, j.avslutta);
+      for (const k in j.status || {}) status[k] = nyast(status[k], j.status[k]);
+      for (const k in j.tellarar || {}) tellarar[k] = nyast(tellarar[k], j.tellarar[k]);
+      continue;
+    }
+    for (const id in j.linjer || {}){ const l = j.linjer[id]; if (l && l.id) linjer[id] = nyast(linjer[id], l); }
+    for (const k in j.varer || {}) cat[k] = nyast(cat[k], j.varer[k]);
+  }
+  const last = !!(avslutta && avslutta.status);
+  const inn = l => { const it = !last && l.key && cat[l.key]; const ci = it ? num(it.innpris) : 0; return ci > 0 ? ci : (num(l.innpris) > 0 ? num(l.innpris) : 0); };
+  const akt = Object.values(linjer).filter(l => !l.deleted);
+  akt.forEach(l => { l._a = num(l.antal); l._ip = inn(l); l._k = l._a * l._ip; l._t = Date.parse(l.tid || l.updatedAt || '') || 0; l._ny = !l.key || !!(cat[l.key] && cat[l.key].manuell); });
+
+  /* seksjonar frå planen */
+  const sek = [], omr = [];
+  if (plan && plan.hallar) plan.hallar.forEach(h => {
+    omr.push({id:h.id, namn:h.namn});
+    (plan.objekt || []).filter(o => o.hall === h.id && PLAN_TELJE[o.type] && o.kode).sort((a, b) => natCmp(a.kode, b.kode))
+      .forEach(o => sek.push({id:o.kode, namn:o.namn || PLAN_TELJE[o.type], omr:h.id}));
+  });
+  const kjende = new Set(sek.map(s => s.id));
+  const utanfor = [...new Set(akt.map(l => l.sek).filter(s => s && !kjende.has(s)))].sort(natCmp);
+  if (utanfor.length){ omr.push({id:'X', namn:'Ikkje i planen'}); utanfor.forEach(id => sek.push({id, namn:'Ikkje lenger i planen', omr:'X'})); }
+
+  const naa = Date.now(), grense = naa - AKTIV_MIN * 60000;
+  const perSek = {}; sek.forEach(s => perSek[s.id] = {n:0, kost:0, sist:0, andre:{}});
+  const perTell = {};
+  let kost = 0, ukur = 0, ukurKost = 0, utanPris = 0, nye = 0;
+  const varer = new Set();
+  for (const l of akt){
+    kost += l._k; varer.add(l.key || 'N:' + (l.namn || '').toLowerCase());
+    if (l.ukurant){ ukur++; ukurKost += l._k; }
+    if (!(l._ip > 0)) utanPris++;
+    if (l._ny) nye++;
+    const ps = perSek[l.sek] || (perSek[l.sek] = {n:0, kost:0, sist:0, andre:{}});
+    ps.n++; ps.kost += l._k; if (l._t > ps.sist) ps.sist = l._t;
+    if (l._t > grense && l.tellar){ ps.andre[l.tellar] = Math.max(ps.andre[l.tellar] || 0, l._t); }
+    const tn = l.tellar || 'Ukjend';
+    const pt = perTell[tn] || (perTell[tn] = {namn:tn, n:0, kost:0, sist:0, sek:''});
+    pt.n++; pt.kost += l._k; if (l._t > pt.sist){ pt.sist = l._t; pt.sek = l.sek; }
+  }
+  const stSek = id => status[id] && status[id].ferdig ? 'ferdig' : (perSek[id] && perSek[id].n ? 'pab' : 'ikkje');
+  const ferdig = sek.filter(s => stSek(s.id) === 'ferdig').length, pab = sek.filter(s => stSek(s.id) === 'pab').length;
+  const perOmr = omr.map(o => { const ss = sek.filter(s => s.omr === o.id); return {...o, kost:ss.reduce((a, s) => a + (perSek[s.id] ? perSek[s.id].kost : 0), 0), n:ss.reduce((a, s) => a + (perSek[s.id] ? perSek[s.id].n : 0), 0), ferdig:ss.filter(s => stSek(s.id) === 'ferdig').length, tal:ss.length}; });
+
+  /* linjer per time i dag */
+  const idag = new Date(); idag.setHours(0, 0, 0, 0);
+  const perTime = Array(24).fill(0).map(() => ({n:0, kost:0}));
+  akt.forEach(l => { if (l._t >= idag.getTime()){ const h = new Date(l._t).getHours(); perTime[h].n++; perTime[h].kost += l._k; } });
+  const sisteTime = akt.filter(l => l._t > naa - 3600000).length;
+  const aktive = Object.values(perTell).filter(t => t.sist > grense).length;
+  const feed = [...akt].sort((a, b) => b._t - a._t).slice(0, 40);
+  return {meta, last, akt, kost, varer:varer.size, ukur, ukurKost, utanPris, nye, sek, omr, perSek, perTell, perOmr, stSek, ferdig, pab, perTime, sisteTime, aktive, feed, einingar, tellarar, cat, plan};
+}
+
+/* ---------- teikning ---------- */
+function setLive(k, t){
+  const el = $('#live'); el.className = 'live ' + (k || '');
+  $('#live-t').textContent = t || (k === 'hentar' ? 'Hentar …' : k === 'feil' ? 'Feil' : 'Live');
+}
+let nedteljing = null, nesteHent = 0;
+function teikn(){
+  const c = cfg(); if (!c) return visOppsett();
+  if (S.feil && !Object.keys(S.filer).length){
+    setLive('feil', 'Ikkje kontakt');
+    $('#main').innerHTML = `<div class="oppsett card"><h2>Fekk ikkje henta data</h2><p class="sub">${esc(S.feil)}</p><p style="font-size:14px">Repo: <b>${esc(c.owner)}/${esc(c.repo)}</b> (oppsett frå ${c.kjelde === 'app' ? 'teljeappen' : 'dashbordet'}).</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" onclick="hent()">Prøv igjen</button><button class="btn" onclick="visOppsett(true)">Endre oppsett</button></div></div>`;
+    return;
+  }
+  if (!S.telling){ $('#main').innerHTML = `<div class="tom">Fann inga teljing i ${esc(c.owner)}/${esc(c.repo)}.</div>`; setLive('feil', 'Inga teljing'); return; }
+  const R = rekn();
+  const M = R.meta || {};
+  $('#tittel').textContent = (M.namn || 'Varetelling ' + S.telling) + ' – dashbord';
+  $('#undertittel').textContent = `${M.firma || (R.plan && R.plan.bedrift) || 'Tungesvik Bygg AS'}${M.perDato ? ' · per ' + new Date(M.perDato).toLocaleDateString('nb-NO') : ''}${R.last ? ' · avslutta' : ''}`;
+  document.title = `${krRund(R.kost)} kr – ${M.namn || 'varetelling'} – dashbord`;
+  if (S.feil) setLive('feil', 'Feil ved henting'); else setLive('', 'Live · ' + klokke(S.sist));
+
+  /* nye linjer sidan førre henting */
+  const ids = new Set(R.akt.map(l => l.id));
+  S.nyeIds = S.forrigeIds ? new Set([...ids].filter(x => !S.forrigeIds.has(x))) : new Set();
+  S.forrigeIds = ids;
+
+  const tot = R.sek.length || 1;
+  let h = '';
+  if (S.feil) h += `<div class="banner feil">⚠ Siste henting feila: ${esc(S.feil)}. Tala under er frå ${esc(klokke(S.sist))}.</div>`;
+  if (S.repo && S.repo.private === false) h += `<div class="banner feil">⚠ <b>Data-repoet er offentleg.</b> Tal og prisar kan lesast av alle. Gjer repoet privat på GitHub (Settings → Danger Zone → Change visibility).</div>`;
+
+  /* hovudtal + framdrift */
+  h += `<div class="grid g-hero">
+    <div class="card hero">
+      <div><div class="lbl">Kostverdi talt så langt</div><div class="tal">${krRund(R.kost)}<small>kr</small></div>
+      <div class="note">Innkjøpspris eks. mva${R.utanPris ? ` · ${R.utanPris} linjer manglar innkjøpspris og tel 0 kr` : ''}${R.ukur ? ` · ${R.ukur} ukurante (${krRund(R.ukurKost)} kr)` : ''}</div></div>
+      <div class="kpi">
+        <div><b>${nf0.format(R.akt.length)}</b><span>talde linjer</span></div>
+        <div><b>${nf0.format(R.varer)}</b><span>ulike varer</span></div>
+        <div><b>${nf0.format(R.sisteTime)}</b><span>linjer siste time</span></div>
+        <div><b>${R.aktive}</b><span>tel no (siste ${AKTIV_MIN} min)</span></div>
+      </div>
+    </div>
+    <div class="card prog">
+      <h2>Framdrift</h2><p class="sub">Seksjonar merka «Ferdig» i appen</p>
+      <div class="big"><b>${R.ferdig} / ${R.sek.length}</b><span>ferdige${R.pab ? ` · ${R.pab} påbyrja` : ''}</span></div>
+      <div class="meter" role="img" aria-label="${R.ferdig} ferdige, ${R.pab} påbyrja, ${R.sek.length - R.ferdig - R.pab} ikkje starta">${R.ferdig ? `<i class="m-ferdig" style="width:${R.ferdig / tot * 100}%"></i>` : ''}${R.pab ? `<i class="m-pab" style="width:${R.pab / tot * 100}%"></i>` : ''}<i class="m-ikkje" style="flex:1"></i></div>
+      <div class="legend"><span><i class="m-ferdig"></i>✓ Ferdig ${R.ferdig}</span><span><i class="m-pab"></i>● Påbyrja ${R.pab}</span><span><i class="m-ikkje"></i>○ Ikkje starta ${R.sek.length - R.ferdig - R.pab}</span></div>
+      <p class="note" style="margin:14px 0 0;font-size:13px;color:var(--muted)">${R.sek.length - R.ferdig ? `${R.sek.length - R.ferdig} seksjonar att` : 'Alle seksjonane er ferdige ✓'}${R.last ? ' · teljinga er avslutta' : ''}</p>
+    </div>
+  </div>`;
+
+  /* straum + tellarar */
+  h += `<div class="grid g-2" style="margin-top:16px">
+    <div class="card"><h2>Siste linjer</h2><p class="sub">Det som kjem inn frå telefonane og nettbrettet, nyaste først</p>${feedHTML(R)}</div>
+    <div class="grid" style="align-content:start"><div class="card"><h2>Tellarar</h2><p class="sub">Grøn = har talt siste ${AKTIV_MIN} minutt</p>${tellHTML(R)}</div>
+      <div class="card"><h2>Kven tel kvar no</h2><p class="sub">Siste ${AKTIV_MIN} minutt · gul = fleire tel same stad</p>${kvarHTML(R)}</div></div>
+  </div>`;
+
+  /* tempo + seksjonar */
+  h += `<div class="grid g-2b" style="margin-top:16px">
+    <div class="card"><h2>Linjer per time i dag</h2><p class="sub">Peik på ei søyle for tal og verdi</p><div class="chart" id="ch-time">${timeChart(R)}</div></div>
+    <div class="card"><h2>Kostverdi per område</h2><p class="sub">Kostverdi talt og seksjonar ferdige per hall</p><div class="omr" style="margin-top:4px">${omrRader(R)}</div></div>
+  </div>`;
+  h += `<div class="card" style="margin-top:16px"><h2>Seksjonane</h2><p class="sub">Status, linjer og kostverdi per tellestad</p>${tilesHTML(R)}</div>`;
+
+  /* drift og tryggleik */
+  h += `<h2 class="seksjon-t">Drift og tryggleik</h2><p class="seksjon-s">Om noko skulle gå gale: kva som er sjekka, og kvar kopiane ligg</p>
+  <div class="grid g-2b">
+    <div class="card"><h2>Status</h2><p class="sub">Sjekka automatisk kvar gong dashbordet hentar</p>${driftHTML(R, c)}</div>
+    <div class="card"><h2>Kvar ligg kopiane</h2><p class="sub">Fire lag – alt kan hentast tilbake</p>${kopiHTML(c)}</div>
+  </div>
+  <div class="grid g-2b" style="margin-top:16px">
+    <div class="card"><h2>Om noko går gale</h2><p class="sub">Gjer dette – i denne rekkjefølgja</p>${feilHTML(c)}</div>
+    <div class="card"><h2>Einingar</h2><p class="sub">Telefonar og nettbrett som har lagra i denne teljinga</p>${einingHTML(R)}</div>
+  </div>`;
+  $('#main').innerHTML = h;
+  kopleChart(R);
+  $('#fot').innerHTML = `Les frå <b>${esc(c.owner)}/${esc(c.repo)}</b> (${S.repo && S.repo.private === false ? 'offentleg!' : 'privat'}) · oppsett frå ${c.kjelde === 'app' ? 'teljeappen på denne eininga' : 'dashbordet'} · dashbordet skriv aldri noko · ${S.kvote != null ? `GitHub-kvote ${nf0.format(S.kvote)} av ${nf0.format(S.kvoteMax)} denne timen · ` : ''}<a href="#" onclick="visOppsett(true);return false">Endre oppsett</a>`;
+}
+
+function omrRader(R){
+  const maks = Math.max(1, ...R.perOmr.map(o => o.kost));
+  return R.perOmr.filter(o => o.tal).map(o => `<div class="omr-r" title="${esc(o.namn)}: ${o.n} linjer, ${o.ferdig} av ${o.tal} seksjonar ferdige">
+    <span class="n">${esc(o.namn)}</span><span class="hbar"><i style="width:${o.kost / maks * 100}%"></i></span><span class="v">${krRund(o.kost)} kr · ${o.ferdig}/${o.tal}</span></div>`).join('');
+}
+function tagg(l){ return `${l.ukurant ? '<span class="chip c-ukur">Ukurant</span>' : ''}${l._ny ? '<span class="chip c-ny">Ikkje i varelista</span>' : ''}${!(l._ip > 0) ? '<span class="chip c-pris">Manglar pris</span>' : ''}`; }
+function feedHTML(R){
+  if (!R.feed.length) return '<div class="tom">Ingen linjer talde enno.</div>';
+  return `<ul class="feed">${R.feed.map(l => `<li class="${S.nyeIds.has(l.id) ? 'ny' : ''}"><span class="tid">${esc(klokke(l._t))}</span>
+    <span class="nm"><b>${esc(l.namn)}</b><span><span class="kode">${esc(l.sek)}</span>${esc(fornamn(l.tellar))} · ${qty(l._a)} ${esc(einT(l.eining))}${l._ip > 0 ? ' × ' + kr(l._ip) : ''}${tagg(l)}${l.merknad ? ' · 💬 ' + esc(l.merknad) : ''}</span></span>
+    <span class="kr">${kr(l._k)}<span>kr</span></span></li>`).join('')}</ul>`;
+}
+function tellHTML(R){
+  const t = Object.values(R.perTell).sort((a, b) => b.sist - a.sist);
+  if (!t.length) return '<div class="tom">Ingen har talt enno.</div>';
+  const grense = Date.now() - AKTIV_MIN * 60000;
+  return `<table><thead><tr><th>Tellar</th><th class="num">Linjer</th><th class="num">Kostverdi</th></tr></thead><tbody>${t.map(x => `<tr>
+    <td><div class="pers"><span class="av ${x.sist > grense ? 'aktiv' : ''}" aria-hidden="true">${esc(forbokstavar(x.namn))}</span><span>${esc(x.namn)}<small>${x.sist > grense ? '● Tel no i ' + esc(x.sek) : 'Sist ' + esc(datoKl(x.sist)) + ' i ' + esc(x.sek)}</small></span></div></td>
+    <td class="num">${nf0.format(x.n)}</td><td class="num">${krRund(x.kost)} kr</td></tr>`).join('')}</tbody></table>`;
+}
+function kvarHTML(R){
+  const rader = R.sek.map(s => ({s, a:Object.entries(R.perSek[s.id].andre).sort((x, y) => y[1] - x[1])})).filter(x => x.a.length);
+  if (!rader.length) return `<div class="tom">Ingen har talt dei siste ${AKTIV_MIN} minutta.</div>`;
+  return `<ul class="sjekk">${rader.map(({s, a}) => `<li><span class="ik ${a.length > 1 ? 'ad' : 'ok'}" aria-hidden="true">${a.length > 1 ? '!' : '●'}</span><div><b>${esc(s.id)} ${esc(s.namn)}</b>
+    <p>${a.map(([n, t]) => `${esc(fornamn(n))} (${esc(sidan(t))})`).join(', ')}${a.length > 1 ? ' – <b>fleire tel same stad</b>, sjekk at de ikkje tel det same' : ''}</p></div></li>`).join('')}</ul>`;
+}
+function tilesHTML(R){
+  return R.omr.map(o => {
+    const ss = R.sek.filter(s => s.omr === o.id); if (!ss.length) return '';
+    const f = ss.filter(s => R.stSek(s.id) === 'ferdig').length;
+    return `<div class="omr-blokk"><h3><span>${esc(o.namn)}</span><span>${f} av ${ss.length} ferdige</span></h3><div class="tiles">${ss.map(s => {
+      const st = R.stSek(s.id), p = R.perSek[s.id], an = Object.keys(p.andre);
+      return `<div class="tile st-${st}"><div class="t1"><b>${esc(s.id)}</b><span class="st">${st === 'ferdig' ? '✓ Ferdig' : st === 'pab' ? '● Påbyrja' : '○ Ikkje starta'}</span></div>
+        <div class="nm">${esc(s.namn)}</div><div class="t2">${p.n ? `${p.n} linjer · ${krRund(p.kost)} kr` : '–'}</div>${an.length && st !== 'ferdig' ? `<div class="andre">👤 ${an.map(x => esc(fornamn(x))).join(', ')} tel her</div>` : ''}</div>`;
+    }).join('')}</div></div>`;
+  }).join('');
+}
+
+/* søylediagram: linjer per time i dag (éin serie, éin akse) */
+function timeTimar(R){
+  const brukt = R.perTime.map((x, i) => x.n ? i : null).filter(i => i != null);
+  const naaH = new Date().getHours();
+  const fra = Math.min(7, ...(brukt.length ? brukt : [7])), til = Math.max(16, naaH, ...(brukt.length ? brukt : [16]));
+  return Array.from({length:til - fra + 1}, (_, k) => fra + k);
+}
+function timeChart(R){
+  const timar = timeTimar(R), data = timar.map(h => R.perTime[h]);
+  const maks = Math.max(4, ...data.map(d => d.n));
+  const steg = maks <= 10 ? 2 : maks <= 25 ? 5 : maks <= 60 ? 10 : maks <= 150 ? 25 : 50, topp = Math.ceil(maks / steg) * steg;
+  const W = 560, H = 220, ml = 30, mr = 6, mt = 10, mb = 26, iw = W - ml - mr, ih = H - mt - mb, bw = iw / timar.length, sw = Math.max(6, Math.min(28, bw * .56));
+  let g = '';
+  for (let v = 0; v <= topp; v += steg){ const y = mt + ih - v / topp * ih; g += `<line x1="${ml}" x2="${W - mr}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${ml - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
+  let b = '', x = '';
+  timar.forEach((hr, i) => {
+    const d = R.perTime[hr], cx = ml + bw * i + bw / 2, hgt = d.n / topp * ih, y = mt + ih - hgt;
+    if (d.n) b += `<path d="${rundaTopp(cx - sw / 2, y, sw, hgt, Math.min(4, hgt))}" fill="var(--bar)"/>`;
+    b += `<rect class="hit" data-i="${hr}" x="${ml + bw * i}" y="${mt}" width="${bw}" height="${ih}" fill="transparent"/>`;
+    if (timar.length <= 14 || i % 2 === 0) x += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${String(hr).padStart(2, '0')}</text>`;
+  });
+  const tabell = `<table class="vh"><caption>Linjer per time i dag</caption><thead><tr><th>Time</th><th>Linjer</th><th>Kostverdi</th></tr></thead><tbody>${timar.map(hr => `<tr><td>${hr}:00</td><td>${R.perTime[hr].n}</td><td>${kr(R.perTime[hr].kost)} kr</td></tr>`).join('')}</tbody></table>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Søylediagram: linjer talde per time i dag">${g}<line x1="${ml}" x2="${W - mr}" y1="${mt + ih}" y2="${mt + ih}" stroke="var(--sep)"/>${b}${x}</svg>${tabell}`;
+}
+function rundaTopp(x, y, w, h, r){ if (h <= 0) return ''; r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+function kopleChart(R){
+  const box = $('#ch-time'), tip = $('#tip'); if (!box) return;
+  box.querySelectorAll('.hit').forEach(el => {
+    const vis = () => { const hr = +el.dataset.i, d = R.perTime[hr], rb = el.getBoundingClientRect();
+      tip.innerHTML = `<b>${String(hr).padStart(2, '0')}–${String(hr + 1).padStart(2, '0')}</b> · ${d.n} linjer · ${krRund(d.kost)} kr`;
+      tip.style.left = (rb.left + rb.width / 2 + scrollX) + 'px'; tip.style.top = (rb.top + scrollY + 6) + 'px'; tip.classList.add('vis'); };
+    el.addEventListener('mouseenter', vis); el.addEventListener('touchstart', vis, {passive:true});
+    el.addEventListener('mouseleave', () => tip.classList.remove('vis'));
+  });
+}
+
+/* ---------- drift og tryggleik ---------- */
+function ghLenkje(c, sti, tekst){ return `<a href="https://github.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${sti}" target="_blank" rel="noopener">${tekst}</a>`; }
+function driftHTML(R, c){
+  const p = [];
+  const punkt = (k, tittel, tekst, liten) => p.push(`<li><span class="ik ${k}" aria-hidden="true">${k === 'ok' ? '✓' : k === 'ad' ? '!' : k === 'feil' ? '✕' : 'i'}</span><div><b>${tittel}</b>${tekst ? `<p>${tekst}</p>` : ''}${liten ? `<p class="liten">${liten}</p>` : ''}</div></li>`);
+  punkt(S.feil ? 'feil' : 'ok', S.feil ? 'Henting feila' : 'Kontakt med data-repoet', S.feil ? esc(S.feil) : `Sist henta ${esc(klokke(S.sist))}. Neste henting om under eitt minutt.`);
+  if (S.repo) punkt(S.repo.private === false ? 'feil' : 'ok', S.repo.private === false ? 'Data-repoet er OFFENTLEG' : 'Data-repoet er privat', S.repo.private === false ? 'Tal og prisar kan lesast av alle. Gjer det privat med ein gong.' : 'Berre du (og nøklane dine) kan lese tala og prisane.');
+  const sc = S.commits && S.commits[0];
+  if (sc){ const t = sc.commit && sc.commit.author && sc.commit.author.date, gml = Date.now() - Date.parse(t) > 3 * 3600000;
+    punkt(gml ? 'info' : 'ok', 'Siste lagring frå einingane', `${esc(datoKl(t))} (${esc(sidan(t))}): «${esc((sc.commit.message || '').split('\n')[0])}»`, gml ? 'Ingen har lagra dei siste tre timane – det er normalt når ingen tel.' : ''); }
+  if (S.runs){
+    if (!S.runs.ok) punkt('info', 'Backup-sjekken (kvar 3. time)', `Nøkkelen kan ikkje lese Actions (${esc(S.runs.status || '')}), så dashbordet ser ikkje resultatet. Sjå sjølv: ${ghLenkje(c, '/actions/workflows/backup.yml', 'Actions → Backup')}.`, 'Vil du sjå det her: gi nøkkelen lesetilgang til «Actions» på GitHub.');
+    else { const r0 = S.runs.liste[0];
+      if (!r0) punkt('ad', 'Backup-sjekken har ikkje køyrt enno', `Han køyrer kvar 3. time. ${ghLenkje(c, '/actions/workflows/backup.yml', 'Opne på GitHub')}.`);
+      else { const ok = r0.conclusion === 'success', pag = r0.status !== 'completed';
+        punkt(pag ? 'info' : ok ? 'ok' : 'feil', pag ? 'Backup køyrer no' : ok ? 'Siste backup gjekk bra' : 'Siste backup feila', `${esc(datoKl(r0.run_started_at || r0.created_at))} · ${ghLenkje(c, '/actions/runs/' + r0.id, 'sjå køyringa')}. Kopien ligg i 30 dagar.`); } }
+  }
+  if (S.issues){
+    if (!S.issues.ok) punkt('info', 'Varsel frå backup-sjekken', `Nøkkelen kan ikkje lese saker (issues). Sjå sjølv: ${ghLenkje(c, '/issues?q=is%3Aopen+label%3Abackup-varsel', 'opne varsel')}. GitHub sender òg e-post når det kjem eit varsel.`);
+    else if (!S.issues.liste.length) punkt('ok', 'Ingen opne varsel', 'Backup-sjekken har ikkje funne noko som har forsvunne.');
+    else punkt('feil', `${S.issues.liste.length} ope varsel`, S.issues.liste.map(i => `<a href="${esc(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a> (${esc(datoKl(i.created_at))})`).join('<br>'), 'Les varselet. Er alt i orden (t.d. etter ei nullstilling du gjorde med vilje), lukk saka på GitHub.');
+  }
+  if (R.utanPris) punkt('ad', `${R.utanPris} linjer manglar innkjøpspris`, 'Dei tel 0 kr i kostverdien. Set prisen i appen: Rapport → «Manglar innkjøpspris».');
+  if (R.nye) punkt('info', `${R.nye} linjer med varer som ikkje er i varelista`, 'Lagde inn som ny vare under teljinga. Sjå over namn og pris i appen.');
+  if (S.kvote != null && S.kvote < 800) punkt('ad', 'GitHub-kvoten er låg', `${nf0.format(S.kvote)} av ${nf0.format(S.kvoteMax)} kall att denne timen. Appane ventar sjølv om han går tom – ingenting blir borte.`);
+  return `<ul class="sjekk">${p.join('')}</ul>`;
+}
+function kopiHTML(c){
+  return `<ul class="sjekk">
+    <li><span class="ik ok" aria-hidden="true">1</span><div><b>På kvar telefon og nettbrett</b><p>Alt blir lagra på eininga med ein gong, og appen tek ein kopi kvart 15. minutt. Appen: <b>Oppsett → Lokale kopiar</b>.</p></div></li>
+    <li><span class="ik ok" aria-hidden="true">2</span><div><b>I data-repoet – kvar lagring er ein versjon</b><p>Kvar gong ei eining lagrar, blir det ein versjon i historikken som kan hentast fram att. ${ghLenkje(c, '/commits/' + encodeURIComponent(c.branch), 'Sjå historikken')}.</p></div></li>
+    <li><span class="ik ok" aria-hidden="true">3</span><div><b>Backup kvar 3. time</b><p>Ein full kopi av data-mappa blir lagra i 30 dagar. ${ghLenkje(c, '/actions/workflows/backup.yml', 'Actions → Backup')} → vel ei køyring → <b>Artifacts</b>.</p></div></li>
+    <li><span class="ik ok" aria-hidden="true">4</span><div><b>Varsel om noko forsvinn</b><p>Backup-sjekken samanliknar med førre gong. Forsvinn filer, linjer eller varer, kjem det ei sak med e-post til deg. ${ghLenkje(c, '/issues?q=label%3Abackup-varsel', 'Sjå varsel')}.</p></div></li>
+  </ul>`;
+}
+function feilHTML(c){
+  return `<ol class="steg">
+    <li><b>Ikkje slett appen eller tøm nettlesaren</b><span>Det som ikkje er delt enno, ligg berre på eininga. Statusen øvst i appen viser «⏳ ventar» til det er sendt.</span></li>
+    <li><b>Sjå statusen øvst i appen</b><span>«✓ Alt delt» = alt er trygt. «⚠ Ikkje kontakt» = dårleg nett, appen prøver igjen sjølv. «⚠ Offentleg repo» = eininga er kopla til feil repo – skann QR-koden frå administrator på nytt.</span></li>
+    <li><b>Linjer manglar eller er feil</b><span>Opne seksjonen i appen og sjå «Talde varer». Er noko sletta ved ein feil, kan det hentast frå historikken (${ghLenkje(c, '/commits/' + encodeURIComponent(c.branch), 'versjonane')}) eller frå backup-kopien.</span></li>
+    <li><b>Ei eining er mista eller øydelagd</b><span>Alt ho rakk å dele, ligg i data-repoet. Lag ein ny nøkkel og kople ei ny eining med QR-koden.</span></li>
+    <li><b>Nøkkelen er komen på avvegar</b><span>Slett han på GitHub (Settings → Developer settings → Fine-grained tokens), lag ein ny, og kople einingane på nytt.</span></li>
+  </ol>`;
+}
+function einingHTML(R){
+  const d = Object.values(R.einingar).sort((a, b) => String(b.skrive).localeCompare(String(a.skrive)));
+  if (!d.length) return '<div class="tom">Ingen einingar har lagra enno.</div>';
+  const gml = Date.now() - 24 * 3600000;
+  return `<table class="dev"><thead><tr><th>Eining</th><th>Sist brukt av</th><th class="num">Sist lagra</th></tr></thead><tbody>${d.map(x => `<tr class="${Date.parse(x.skrive) < gml ? 'gammal' : ''}"><td><code>${esc(x.id)}</code></td><td>${esc(x.av)}</td><td class="num">${esc(datoKl(x.skrive))}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- oppsett ---------- */
+function visOppsett(endre){
+  const c = cfg();
+  if (c && !endre) return;
+  setLive('feil', 'Ikkje kopla til');
+  const app = lsJSON('tb-github');
+  $('#main').innerHTML = `<div class="oppsett card">
+    <h2>Kople dashbordet til data-repoet</h2>
+    <p class="sub">Dashbordet les berre – det skriv aldri noko. Det enklaste er å opne dashbordet på same eining og nettlesar som teljeappen er kopla til; då blir oppsettet henta automatisk${app && app.owner ? ` (fann <b>${esc(app.owner)}/${esc(app.repo)}</b> frå appen)` : ''}.</p>
+    <label for="o-lenkje">Lim inn koplingslenkja frå appen (QR-koden «Kople til telefon»)</label>
+    <input id="o-lenkje" type="url" placeholder="https://…?kople=…" autocomplete="off">
+    <p class="sub" style="margin:14px 0 0">Eller fyll ut sjølv:</p>
+    <label for="o-eigar">Eigar</label><input id="o-eigar" type="text" value="${esc((lsJSON(K.gh) || app || {}).owner || '')}" autocomplete="off">
+    <label for="o-repo">Data-repo (privat)</label><input id="o-repo" type="text" value="${esc((lsJSON(K.gh) || app || {}).repo || '')}" autocomplete="off">
+    <label for="o-tok">Nøkkel (fine-grained, lesetilgang held)</label><input id="o-tok" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" id="o-lagre">Kople til</button>${lsJSON(K.gh) ? '<button class="btn" id="o-glom">Gløym oppsettet i dashbordet</button>' : ''}${c ? '<button class="btn" onclick="teikn()">Avbryt</button>' : ''}</div>
+    <p class="sub" style="margin-top:14px">Nøkkelen blir lagra berre i denne nettlesaren.</p>
+  </div>`;
+  $('#o-lagre').onclick = () => {
+    const p = frKopleLenkje($('#o-lenkje').value);
+    const owner = p ? p.o : $('#o-eigar').value.trim(), repo = p ? p.r : $('#o-repo').value.trim(), tok = p ? p.t : $('#o-tok').value.trim();
+    if (!owner || !repo || !tok){ alertBox('Fyll ut eigar, repo og nøkkel – eller lim inn koplingslenkja.'); return; }
+    try{ localStorage.setItem(K.gh, JSON.stringify({owner, repo, branch:(p && p.b) || 'main', dir:(p && p.d) || 'data'})); localStorage.setItem(K.tok, tok); }catch(e){}
+    S.filer = {}; S.repo = null; S.runs = null; S.forrigeIds = null; hent();
+  };
+  const g = $('#o-glom'); if (g) g.onclick = () => { try{ localStorage.removeItem(K.gh); localStorage.removeItem(K.tok); }catch(e){} S.filer = {}; S.repo = null; S.runs = null; cfg() ? hent() : visOppsett(); };
+}
+function alertBox(t){ const b = document.createElement('div'); b.className = 'banner feil'; b.textContent = t; const o = $('.oppsett'); if (o) o.prepend(b); setTimeout(() => b.remove(), 5000); }
+
+/* ---------- start og automatisk oppdatering ---------- */
+$('#oppdater').onclick = () => hent();
+setInterval(() => { if (document.visibilityState === 'visible' && cfg()) hent(); }, OPPDATER_MS);
+setInterval(() => { if (S.sist && !S.hentar && !S.feil) $('#live-t').textContent = 'Live · ' + klokke(S.sist); }, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cfg() && (!S.sist || Date.now() - S.sist > 20000)) hent(); });
+window.addEventListener('online', () => cfg() && hent());
+window.addEventListener('scroll', () => $('#tip').classList.remove('vis'), {passive:true});
+cfg() ? hent() : visOppsett();
+</script>
+</body>
+</html>
