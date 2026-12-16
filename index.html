@@ -18,37 +18,48 @@
   --good:#0aac23;--good-t:rgba(10,172,35,.13);--good-txt:#0B7A1F;
   --warning:#fbb315;--warning-t:rgba(251,179,21,.20);--warning-txt:#8A5A00;
   --critical:#dc3c3d;--critical-t:rgba(220,60,61,.12);--critical-txt:#B42324;
-  --info:#0060CC;--info-t:rgba(0,122,255,.10);
+  --info:#0060CC;--info-t:rgba(0,122,255,.10);--ukur:#6D28D9;--ukur-t:rgba(124,58,237,.12);
   --r:16px;--sh:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)}
 @media (prefers-color-scheme: dark){:root{color-scheme:dark;
   --bg:#000;--card:#1C1C1E;--txt:#F2F2F7;--txt2:#AEAEB2;--muted:#8E8E93;--line:rgba(84,84,88,.45);--sep:rgba(84,84,88,.65);
   --fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.14);
   --acc:#F2602F;--acc-d:#FF7A4D;--acc-t:rgba(242,96,47,.18);--bar:#F2602F;--grid:rgba(235,235,245,.10);
   --good-t:rgba(10,172,35,.22);--good-txt:#4CD964;--warning-t:rgba(251,179,21,.20);--warning-txt:#FFD25E;
-  --critical-t:rgba(220,60,61,.22);--critical-txt:#FF7A7B;--info:#64A8FF;--info-t:rgba(10,132,255,.18);--sh:none}}
+  --critical-t:rgba(220,60,61,.22);--critical-txt:#FF7A7B;--info:#64A8FF;--info-t:rgba(10,132,255,.18);--ukur:#C4B5FD;--ukur-t:rgba(167,139,250,.2);--sh:none}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 a{color:var(--acc-d)}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--acc-t);outline-offset:2px;border-radius:6px}
 
-/* topp */
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid var(--sep)}
-.top-in{max-width:1320px;margin:0 auto;padding:12px 20px calc(10px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+/* topp og faner */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid var(--sep)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 20px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .top-in img{height:30px;width:auto;display:block}
 .top-t{flex:1;min-width:200px}
 .top-t b{display:block;font-size:17px;letter-spacing:-.02em}
 .top-t span{font-size:13px;color:var(--muted)}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--fill2);color:var(--txt2);white-space:nowrap}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:puls 2.4s infinite}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);animation:puls 2.4s infinite}
 .live.feil{background:var(--critical-t);color:var(--critical-txt)}.live.feil i{background:var(--critical);animation:none}
 .live.hentar i{background:var(--warning)}
+.live.last i{background:var(--muted);animation:none}
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(10,172,35,.45)}70%{box-shadow:0 0 0 8px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
 @media (prefers-reduced-motion: reduce){.live i{animation:none}.ny{animation:none!important}}
-.btn{border:0;border-radius:999px;padding:8px 16px;background:var(--fill);font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+nav.tabs{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;padding:10px 14px 11px;font-size:15px;font-weight:600;color:var(--txt2);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+nav.tabs button[aria-selected="true"]{color:var(--txt);border-bottom-color:var(--acc)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--critical);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.badge.ok{background:var(--good-t);color:var(--good-txt)}
+.btn{border:0;border-radius:999px;padding:8px 16px;background:var(--fill);font-weight:600;font-size:14px;cursor:pointer;min-height:38px;white-space:nowrap}
 .btn:hover{background:var(--sep)}
 .btn.pri{background:var(--txt);color:var(--bg)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.ok{background:var(--good-t);color:var(--good-txt)}
+.btn.lite{min-height:32px;padding:5px 12px;font-size:13px}
 .btn[disabled]{opacity:.5;cursor:default}
 
 main{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
@@ -58,11 +69,13 @@ main{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
 .g-2b{grid-template-columns:1fr 1fr}
 @media (max-width:980px){.g-hero,.g-2,.g-2b{grid-template-columns:1fr}}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;min-width:0}
-.card h2{font-size:17px;margin:0 0 2px;letter-spacing:-.02em}
+.card h2{font-size:17px;margin:0 0 2px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .card .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
-section{margin-top:16px}
+.card-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .seksjon-t{font-size:22px;letter-spacing:-.025em;margin:30px 0 4px}
 .seksjon-s{color:var(--muted);font-size:14px;margin:0 0 6px}
+.tom{color:var(--muted);font-size:14px;padding:18px 0;text-align:center}
+.mt{margin-top:16px}
 
 /* hovudtal */
 .hero{display:flex;flex-direction:column;gap:22px}
@@ -70,14 +83,12 @@ section{margin-top:16px}
 .hero .tal{font-size:clamp(44px,6.2vw,72px);font-weight:750;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
 .hero .tal small{font-size:.38em;font-weight:650;letter-spacing:-.01em;color:var(--txt2);margin-left:6px}
 .hero .note{font-size:13px;color:var(--muted)}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:.5px solid var(--sep);padding-top:14px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:.5px solid var(--sep);padding-top:14px}
 .kpi div{padding:0 12px;border-left:.5px solid var(--sep)}
 .kpi div:first-child{padding-left:0;border-left:0}
 .kpi b{display:block;font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12.5px;color:var(--muted)}
 @media (max-width:560px){.kpi{grid-template-columns:1fr 1fr;row-gap:12px}.kpi div:nth-child(3){padding-left:0;border-left:0}}
-
-/* framdrift */
 .prog .big{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
 .prog .big b{font-size:40px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .prog .big span{color:var(--muted);font-size:15px}
@@ -87,15 +98,16 @@ section{margin-top:16px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--txt2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.omr{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.kontroll-lenkje{margin-top:16px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--critical-t);color:var(--critical-txt);font-size:14px;font-weight:600;cursor:pointer;border:0;width:100%;text-align:left}
+.kontroll-lenkje.ok{background:var(--good-t);color:var(--good-txt);cursor:default}
+.omr{display:flex;flex-direction:column;gap:4px}
 .omr-r{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;font-size:14px;padding:6px 0}
-.omr .hbar{height:14px;border-radius:7px}
 .omr-r .n{color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .omr-r .v{font-variant-numeric:tabular-nums;font-size:13px;color:var(--txt2);text-align:right;min-width:92px}
-.hbar{height:10px;border-radius:5px;background:var(--fill2);position:relative;overflow:hidden}
+.hbar{height:14px;border-radius:7px;background:var(--fill2);position:relative;overflow:hidden}
 .hbar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--bar)}
 
-/* straumen */
+/* straum, tabellar */
 .feed{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto}
 .feed li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:.5px solid var(--line)}
 .feed li:first-child{border-top:0}
@@ -108,32 +120,36 @@ section{margin-top:16px}
 .ny{animation:nyBlink 2.2s ease-out}
 @keyframes nyBlink{0%{background:var(--acc-t)}100%{background:transparent}}
 .kode{display:inline-block;font-weight:700;font-size:11.5px;padding:1px 6px;border-radius:5px;background:var(--fill);color:var(--txt);margin-right:4px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
-.c-ukur{background:rgba(124,58,237,.12);color:#6D28D9}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.c-ukur{background:var(--ukur-t);color:var(--ukur)}
 .c-ny{background:var(--info-t);color:var(--info)}
 .c-pris{background:var(--critical-t);color:var(--critical-txt)}
-@media (prefers-color-scheme: dark){.c-ukur{background:rgba(167,139,250,.2);color:#C4B5FD}}
-
-/* tellarar */
+.c-ok{background:var(--good-t);color:var(--good-txt)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:.5px solid var(--sep)}
+th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:.5px solid var(--sep);white-space:nowrap}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--txt)}
+th.sort[aria-sort="ascending"]::after{content:" ↑"}th.sort[aria-sort="descending"]::after{content:" ↓"}
 td{padding:9px 8px;border-bottom:.5px solid var(--line);vertical-align:middle}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700;border-top:.5px solid var(--sep);border-bottom:0}
+.tw{overflow-x:auto;margin:0 -4px}
 .pers{display:flex;align-items:center;gap:10px}
 .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--fill);flex:0 0 auto}
 .av.aktiv{background:var(--good-t);color:var(--good-txt)}
 .pers small{display:block;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.liten{font-size:12.5px}
 
-/* søylediagram */
+/* diagram */
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart text{fill:var(--muted);font-size:11px}
-.tip{position:absolute;pointer-events:none;background:var(--txt);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s}
+.tip{position:absolute;z-index:40;pointer-events:none;background:var(--txt);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s}
 .tip.vis{opacity:1}
-.tip b{font-weight:700}
 
-/* seksjonsrutenett */
+/* seksjonar */
 .omr-blokk+.omr-blokk{margin-top:16px}
 .omr-blokk h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
@@ -148,7 +164,40 @@ tr:last-child td{border-bottom:0}
 .tile .t2{font-size:12.5px;color:var(--txt2);margin-top:4px;font-variant-numeric:tabular-nums}
 .tile .andre{font-size:12px;color:var(--info);font-weight:600;margin-top:3px}
 
-/* drift og tryggleik */
+/* kontroll og skjema */
+.kort-rad{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+@media (max-width:900px){.kort-rad{grid-template-columns:repeat(2,1fr)}}
+.kk{border:0;text-align:left;background:var(--card);box-shadow:var(--sh);border-radius:14px;padding:12px 14px;cursor:pointer;border-top:3px solid var(--fill)}
+.kk b{display:block;font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kk span{font-size:12.5px;color:var(--txt2)}
+.kk.raud{border-top-color:var(--critical)}.kk.gul{border-top-color:var(--warning)}.kk.gron{border-top-color:var(--good)}.kk.bla{border-top-color:var(--info)}.kk.lilla{border-top-color:var(--ukur)}
+.krad{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:12px 0;border-top:.5px solid var(--line)}
+.krad:first-of-type{border-top:0}
+.krad .info b{font-size:14.5px;font-weight:600}
+.krad .info p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.krad .gjer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.krad.lagra{opacity:.55}
+@media (max-width:700px){.krad{grid-template-columns:1fr}.krad .gjer{justify-content:flex-start}}
+.inp{padding:8px 10px;border-radius:10px;border:1px solid transparent;background:var(--fill2);font-size:15px;min-height:38px;color:var(--txt);font-weight:500}
+.inp::placeholder{color:var(--muted);font-weight:400}
+.inp:focus{outline:0;background:var(--card);border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-t)}
+.inp.kr{width:120px;text-align:right;font-variant-numeric:tabular-nums}
+.inp.endra{border-color:var(--acc)}
+.forh{font-size:12.5px;color:var(--txt2);font-variant-numeric:tabular-nums;min-width:110px;text-align:right}
+.skjema{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;gap:8px;align-items:end;margin-top:8px}
+.skjema label{font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.skjema .inp{width:100%}
+@media (max-width:800px){.skjema{grid-template-columns:1fr 1fr}}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filter .inp{min-width:0}
+.filter .sok{flex:1;min-width:200px}
+.fchip{border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;background:var(--fill2);cursor:pointer;color:var(--txt2)}
+.fchip[aria-pressed="true"]{background:var(--txt);color:var(--bg)}
+.vrad{cursor:pointer}
+.vrad:hover td{background:var(--fill2)}
+.redig td{background:var(--fill2)}
+
+/* drift */
 .sjekk{list-style:none;margin:0;padding:0}
 .sjekk li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 0;border-top:.5px solid var(--line)}
 .sjekk li:first-child{border-top:0}
@@ -168,51 +217,76 @@ tr:last-child td{border-bottom:0}
 .dev td{padding:7px 8px}
 .gammal{color:var(--muted)}
 
-/* oppsett */
-.oppsett{max-width:620px;margin:40px auto}
+/* oppsett, PIN */
+.oppsett{max-width:560px;margin:40px auto}
 .oppsett label{display:block;font-size:13px;font-weight:600;color:var(--txt2);margin:12px 0 4px}
 .oppsett input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid transparent;background:var(--fill2);font-size:16px}
 .oppsett input:focus{outline:0;background:var(--card);border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-t)}
+.oppsett .pin{font-size:28px;letter-spacing:.4em;text-align:center}
 .banner{border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 16px}
 .banner.feil{background:var(--critical-t);color:var(--critical-txt)}
 .banner.ad{background:var(--warning-t);color:var(--warning-txt)}
-.tom{color:var(--muted);font-size:14px;padding:18px 0;text-align:center}
+.banner.info{background:var(--info-t);color:var(--info)}
 footer{max-width:1320px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--txt);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;transition:.2s;z-index:50;max-width:min(560px,92vw);text-align:center;pointer-events:none}
+#toast.vis{opacity:1;transform:translate(-50%,0)}
+#toast.feil{background:var(--critical);color:#fff}
+.nydata{position:fixed;right:20px;bottom:20px;z-index:45;display:none}
+.nydata.vis{display:block}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <picture><source srcset="logo-mork.svg" media="(prefers-color-scheme: dark)"><img src="logo.svg" alt="Tungesvik Bygg"></picture>
-  <div class="top-t"><b id="tittel">Varetelling – dashbord</b><span id="undertittel">Hentar data …</span></div>
-  <span class="live hentar" id="live" role="status" aria-live="polite"><i></i><span id="live-t">Hentar …</span></span>
-  <button class="btn" id="oppdater">Oppdater no</button>
-</div></header>
+<header class="top">
+  <div class="top-in">
+    <picture><source srcset="logo-mork.svg" media="(prefers-color-scheme: dark)"><img src="logo.svg" alt="Tungesvik Bygg"></picture>
+    <div class="top-t"><b id="tittel">Varetelling – dashbord</b><span id="undertittel">Hentar data …</span></div>
+    <span class="live hentar" id="live" role="status" aria-live="polite"><i></i><span id="live-t">Hentar …</span></span>
+    <button class="btn" id="oppdater">Oppdater no</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" hidden>
+    <button role="tab" data-fane="oversikt">Oversikt</button>
+    <button role="tab" data-fane="kontroll">Kontroll <span class="badge" id="b-kontroll" hidden></span></button>
+    <button role="tab" data-fane="linjer">Linjer</button>
+    <button role="tab" data-fane="varer">Varer</button>
+    <button role="tab" data-fane="drift">Drift <span class="badge" id="b-drift" hidden></span></button>
+  </nav>
+</header>
 <main id="main"><div class="tom">Hentar data frå GitHub …</div></main>
 <footer id="fot"></footer>
 <div class="tip" id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<button class="btn acc nydata" id="nydata">Nye tal – oppdater visinga</button>
 
 <script>
 'use strict';
 /* =====================================================================
    Dashbord for varetellinga til Tungesvik Bygg.
-   Les berre (aldri skriv) frå det private data-repoet via GitHub-API-et.
-   Oppsettet (eigar, repo, nøkkel) blir henta frå teljeappen i same nettlesar,
-   eller frå ei koplingslenkje / felt du fyller ut sjølv. Ingen data i dette repoet.
+   - Les frå det private data-repoet via GitHub-API-et.
+   - Skriv berre når du lagrar noko i Kontroll/Varer: varelista (vareliste.json),
+     linjer i eigne filer (<seksjon>__dashbord.json) og kontrollmerke/PIN (dashbord.json).
+     Kvar skriving les fila på nytt rett før og prøver igjen ved konflikt, så ingenting
+     frå appane blir skrive over. Appane slår saman per vare/linje (nyaste vinn).
+   - Ingen data i dette repoet.
    ===================================================================== */
 const OPPDATER_MS = 60000, TREIG_MS = 10 * 60000, AKTIV_MIN = 20;
 const PLAN_TELJE = {reol:'Reol', hylle:'Hylle', pallreol:'Pallreol', benk:'Benk', kjol:'Kjøl/frys', kasse:'Kasse/disk', sone:'Sone', hems:'Hems', overbygg:'Overbygg', rom:'Rom'};
+const EININGAR = ['stk','pk','eske','kg','m','m2','l','sett','rull','par'];
+const MVA = [25, 15, 12, 0];
 const EIN = {m:'lm', m2:'m²'};
-const K = {gh:'tbd-github', tok:'tbd-token', tell:'tbd-telling'};
+const STOR_GRENSE = {m:3000, m2:2000, kg:2000, l:2000};
+const K = {gh:'tbd-github', tok:'tbd-token', tell:'tbd-telling', pin:'tbd-pin', namn:'tbd-namn'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf2 = new Intl.NumberFormat('nb-NO', {minimumFractionDigits:2, maximumFractionDigits:2});
 const nf0 = new Intl.NumberFormat('nb-NO', {maximumFractionDigits:0});
 const nfq = new Intl.NumberFormat('nb-NO', {maximumFractionDigits:3});
-const kr = x => nf2.format(Math.round((x || 0) * 100) / 100);
+const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+const kr = x => nf2.format(r2(x || 0));
 const krRund = x => nf0.format(Math.round(x || 0));
 const qty = x => nfq.format(x || 0);
 const einT = e => EIN[e] || e || 'stk';
 const num = v => { if (typeof v === 'number') return v; const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const fmtIn = x => (x == null || x === '' || isNaN(+x)) ? '' : String(+x).replace('.', ',');
 const natCmp = (a, b) => String(a).localeCompare(String(b), 'nb', {numeric:true});
 const klokke = d => d ? new Date(d).toLocaleTimeString('nb-NO', {hour:'2-digit', minute:'2-digit'}) : '–';
 const dato = d => d ? new Date(d).toLocaleDateString('nb-NO', {day:'numeric', month:'short'}) : '–';
@@ -220,36 +294,50 @@ const datoKl = d => { if (!d) return '–'; const t = new Date(d), i = new Date(
 const sidan = d => { if (!d) return ''; const t = typeof d === 'number' ? d : Date.parse(d); if (!t) return ''; const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'akkurat no'; if (m < 60) return `for ${m} min sidan`; const h = Math.floor(m / 60); if (h < 24) return `for ${h} t ${m % 60} min sidan`; return `for ${Math.floor(h / 24)} døgn sidan`; };
 const forbokstavar = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
 const fornamn = n => String(n || '').split(' ')[0];
+const nowISO = () => new Date().toISOString();
+const sov = ms => new Promise(r => setTimeout(r, ms));
 function lsJSON(k){ try{ const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); }catch(e){ return null; } }
 function lsRaw(k){ try{ const v = localStorage.getItem(k); if (!v) return ''; try{ const p = JSON.parse(v); return typeof p === 'string' ? p : v; }catch(e){ return v; } }catch(e){ return ''; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }catch(e){} }
+function b64(str){ const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+function fraB64(s){ const bin = atob(String(s).replace(/\s/g, '')); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
+async function sha256(t){ const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+let toastT = null;
+function toast(t, feil){ const el = $('#toast'); el.textContent = t; el.className = 'vis' + (feil ? ' feil' : ''); clearTimeout(toastT); toastT = setTimeout(() => el.className = '', feil ? 6000 : 3200); }
+function stortTal(antal, eining, ip){ const g = STOR_GRENSE[eining] || 1000; return antal >= g || antal * (ip > 0 ? ip : 0) >= 50000; }
+const minNamn = () => lsRaw(K.namn) || lsRaw('tb-tellar') || 'Administrator';
 
 /* ---------- oppsett ---------- */
 function frKopleLenkje(str){
   const m = /[#?&]kople=([A-Za-z0-9_\-+/=]+)/.exec(String(str || '')); if (!m) return null;
-  try{ const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); const p = JSON.parse(decodeURIComponent(escape(b))); return p && p.o && p.r ? p : null; }catch(e){ return null; }
+  try{ const p = JSON.parse(fraB64(m[1].replace(/-/g, '+').replace(/_/g, '/'))); return p && p.o && p.r ? p : null; }catch(e){ return null; }
 }
 function cfg(){
   const eigen = lsJSON(K.gh), app = lsJSON('tb-github');
   const c = eigen && eigen.owner ? {...eigen, kjelde:'dashbord'} : (app && app.owner ? {...app, kjelde:'app'} : null);
   if (!c) return null;
   const tok = c.kjelde === 'dashbord' ? lsRaw(K.tok) : lsRaw('tb-gh-token');
-  return tok ? {branch:'main', dir:'data', ...c, tok} : null;
+  return tok ? {branch:'main', dir:'data', ...c, tok, d:String(c.dir || 'data').replace(/\/$/, '')} : null;
 }
 (function lesLenkje(){
   const p = frKopleLenkje(location.search + location.hash);
   if (!p) return;
-  try{ localStorage.setItem(K.gh, JSON.stringify({owner:p.o, repo:p.r, branch:p.b || 'main', dir:p.d || 'data'})); if (p.t) localStorage.setItem(K.tok, p.t); if (p.id) localStorage.setItem(K.tell, JSON.stringify(String(p.id))); }catch(e){}
+  lsSet(K.gh, {owner:p.o, repo:p.r, branch:p.b || 'main', dir:p.d || 'data'}); if (p.t) lsSet(K.tok, p.t); if (p.id) lsSet(K.tell, String(p.id));
   history.replaceState(null, '', location.pathname);
 })();
 
-/* ---------- GitHub (berre lesing) ---------- */
-const S = {filer:{}, kvote:null, kvoteMax:null, sist:null, feil:'', repo:null, runs:null, issues:null, treig:0, commits:[], tellingar:[], telling:null, forrigeIds:null, nyeIds:new Set(), hentar:false};
-function api(c, sti){ return `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${sti}`; }
-async function gh(c, sti, raw){
-  const u = api(c, sti);
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
+/* ---------- GitHub ---------- */
+const S = {filer:{}, kvote:null, kvoteMax:null, sist:null, feil:'', repo:null, runs:null, issues:null, treig:0, commits:[], tellingar:[], telling:null,
+  forrigeIds:null, nyeIds:new Set(), hentar:false, fane:'oversikt', pinOk:false, R:null, lf:{q:'', sek:'', tell:'', kun:'', sort:'tid', dir:-1, vis:200}, vf:{q:'', kun:'', vis:60, open:null}, lagrar:0};
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+const api = (c, sti) => `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${sti}`;
+async function gh(c, sti, opt = {}){
+  let u = api(c, sti);
+  const get = !opt.method || opt.method === 'GET';
+  if (get) u += (u.includes('?') ? '&' : '?') + '_=' + Date.now();
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 45000);
   let r;
-  try{ r = await fetch(u + (u.includes('?') ? '&' : '?') + '_=' + Date.now(), {cache:'no-store', signal:ctl.signal, headers:{Authorization:'Bearer ' + c.tok, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json'}}); }
+  try{ r = await fetch(u, {cache:'no-store', signal:ctl.signal, method:opt.method || 'GET', body:opt.body, headers:{Authorization:'Bearer ' + c.tok, Accept: opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(opt.body ? {'Content-Type':'application/json'} : {})}}); }
   catch(e){ throw new Error(e.name === 'AbortError' ? 'GitHub svarte ikkje (dårleg nett?)' : 'Ikkje kontakt med GitHub (nett?)'); }
   finally{ clearTimeout(tm); }
   const rem = r.headers.get('x-ratelimit-remaining'), lim = r.headers.get('x-ratelimit-limit');
@@ -262,11 +350,35 @@ async function ghJSON(c, sti){
   return r.json();
 }
 async function hentFil(c, sti){
-  const r = await gh(c, `/contents/${sti.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(c.branch)}`, true);
+  const r = await gh(c, `/contents/${encPath(sti)}?ref=${encodeURIComponent(c.branch)}`, {raw:true});
   if (!r.ok) throw new Error(`Kunne ikkje lese ${sti} (${r.status})`);
   return JSON.parse(await r.text());
 }
-async function iParallell(liste, n, fn){ const ut = []; let i = 0; await Promise.all(Array.from({length:Math.min(n, liste.length)}, async () => { while (i < liste.length){ const j = i++; ut[j] = await fn(liste[j]); } })); return ut; }
+/* les ei fil med sha rett før skriving (null om ho ikkje finst) */
+async function lesMedSha(c, sti){
+  const r = await gh(c, `/contents/${encPath(sti)}?ref=${encodeURIComponent(c.branch)}`);
+  if (r.status === 404) return {sha:null, json:null};
+  if (!r.ok) throw new Error(`Kunne ikkje lese ${sti} (${r.status})`);
+  const m = await r.json();
+  const txt = m.encoding === 'base64' && m.content ? fraB64(m.content) : await (await gh(c, `/contents/${encPath(sti)}?ref=${encodeURIComponent(c.branch)}`, {raw:true})).text();
+  return {sha:m.sha, json:JSON.parse(txt)};
+}
+/* endre ei fil trygt: les → endre → skriv med sha; ved konflikt (nokon lagra samstundes) prøv igjen */
+async function endreFil(c, sti, endre, melding){
+  for (let forsok = 0; forsok < 5; forsok++){
+    const {sha, json} = await lesMedSha(c, sti);
+    const ny = endre(json);
+    if (ny == null) return null;
+    const body = JSON.stringify({message:melding, content:b64(JSON.stringify(ny)), branch:c.branch, ...(sha ? {sha} : {})});
+    const r = await gh(c, `/contents/${encPath(sti)}`, {method:'PUT', body});
+    if (r.ok){ const j = await r.json(); S.filer[sti] = {sha:j.content && j.content.sha, json:ny}; return ny; }
+    if (r.status === 409 || r.status === 422){ await sov(600 + forsok * 700); continue; }
+    if (r.status === 403 || r.status === 404) throw new Error('Nøkkelen har ikkje skrivetilgang til data-repoet');
+    throw new Error(`GitHub svarte ${r.status} ved lagring`);
+  }
+  throw new Error('Fila vart endra av andre fleire gonger på rad – prøv igjen');
+}
+async function iParallell(liste, n, fn){ let i = 0; await Promise.all(Array.from({length:Math.min(n, liste.length)}, async () => { while (i < liste.length){ const j = i++; await fn(liste[j]); } })); }
 
 async function hent(){
   const c = cfg(); if (!c) return visOppsett();
@@ -274,12 +386,12 @@ async function hent(){
   try{
     if (!S.repo || Date.now() - S.treig > TREIG_MS) S.repo = await ghJSON(c, '');
     const tre = await ghJSON(c, `/git/trees/${encodeURIComponent(c.branch)}?recursive=1`);
-    const dir = c.dir.replace(/\/$/, '') + '/';
+    const dir = c.d + '/';
     const alle = (tre.tree || []).filter(e => e.type === 'blob' && e.path.startsWith(dir) && /\.json$/i.test(e.path));
     S.tellingar = [...new Set(alle.map(e => (/^.*\/telling-([^/]+)\//.exec(e.path) || [])[1]).filter(Boolean))].sort(natCmp);
     const onskt = lsJSON(K.tell) || lsJSON('tb-aktiv');
     S.telling = S.tellingar.includes(String(onskt)) ? String(onskt) : S.tellingar[S.tellingar.length - 1] || null;
-    const trengst = alle.filter(e => e.path === dir + 'vareliste.json' || e.path === dir + 'plan.json' || (S.telling && e.path.startsWith(`${dir}telling-${S.telling}/`)));
+    const trengst = alle.filter(e => [dir + 'vareliste.json', dir + 'plan.json', dir + 'dashbord.json'].includes(e.path) || (S.telling && e.path.startsWith(`${dir}telling-${S.telling}/`)));
     const nyeSti = new Set(trengst.map(e => e.path));
     for (const p in S.filer) if (!nyeSti.has(p)) delete S.filer[p];
     const endra = trengst.filter(e => !S.filer[e.path] || S.filer[e.path].sha !== e.sha);
@@ -287,36 +399,37 @@ async function hent(){
     S.commits = await ghJSON(c, `/commits?sha=${encodeURIComponent(c.branch)}&per_page=20`).catch(() => S.commits);
     if (!S.runs || Date.now() - S.treig > TREIG_MS){
       S.treig = Date.now();
-      S.runs = await ghJSON(c, '/actions/workflows/backup.yml/runs?per_page=5').then(j => ({ok:true, liste:j.workflow_runs || []})).catch(e => ({ok:false, status:e.status, msg:e.message}));
-      S.issues = await ghJSON(c, '/issues?state=open&labels=backup-varsel&per_page=10').then(j => ({ok:true, liste:j})).catch(e => ({ok:false, status:e.status, msg:e.message}));
+      S.runs = await ghJSON(c, '/actions/workflows/backup.yml/runs?per_page=5').then(j => ({ok:true, liste:j.workflow_runs || []})).catch(e => ({ok:false, status:e.status}));
+      S.issues = await ghJSON(c, '/issues?state=open&labels=backup-varsel&per_page=10').then(j => ({ok:true, liste:j})).catch(e => ({ok:false, status:e.status}));
     }
     S.feil = ''; S.sist = new Date();
   }catch(e){ S.feil = e.message || String(e); }
   S.hentar = false;
-  teikn();
+  teikn(true);
 }
 
-/* ---------- samanslåing (same reglar som appen) ---------- */
+/* ---------- samanslåing og utrekning (same reglar som appen) ---------- */
 const nyast = (a, b) => !a ? b : !b ? a : String(b.updatedAt || '') > String(a.updatedAt || '') ? b : a;
+const dashFil = () => { const c = cfg(); return c ? c.d + '/dashbord.json' : ''; };
+function dash(){ return (S.filer[dashFil()] || {}).json || {v:1, kontrollert:{}}; }
 function rekn(){
-  const c = cfg(), dir = c.dir.replace(/\/$/, '') + '/';
+  const c = cfg(), dir = c.d + '/';
   const vl = (S.filer[dir + 'vareliste.json'] || {}).json || {items:{}};
   const plan = (S.filer[dir + 'plan.json'] || {}).json || null;
   const cat = {...(vl.items || {})};
-  const linjer = {}, status = {}, tellarar = {}, einingar = {};
+  const linjer = {}, status = {}, einingar = {};
   let meta = null, avslutta = null;
   const pre = `${dir}telling-${S.telling}/`;
   for (const p in S.filer){
     if (!p.startsWith(pre)) continue;
     const j = S.filer[p].json || {}, namn = p.slice(pre.length);
-    if (j.eining && j.eining !== 'nullstill'){
+    if (j.eining && !['nullstill', 'dashbord'].includes(j.eining)){
       const d = einingar[j.eining] || (einingar[j.eining] = {id:j.eining, av:'', skrive:'', filer:0});
       d.filer++; if (String(j.skrive || '') > d.skrive){ d.skrive = j.skrive || ''; d.av = j.av || d.av; }
     }
     if (namn.startsWith('_meta__')){
       meta = nyast(meta, j.meta); avslutta = nyast(avslutta, j.avslutta);
       for (const k in j.status || {}) status[k] = nyast(status[k], j.status[k]);
-      for (const k in j.tellarar || {}) tellarar[k] = nyast(tellarar[k], j.tellarar[k]);
       continue;
     }
     for (const id in j.linjer || {}){ const l = j.linjer[id]; if (l && l.id) linjer[id] = nyast(linjer[id], l); }
@@ -325,9 +438,8 @@ function rekn(){
   const last = !!(avslutta && avslutta.status);
   const inn = l => { const it = !last && l.key && cat[l.key]; const ci = it ? num(it.innpris) : 0; return ci > 0 ? ci : (num(l.innpris) > 0 ? num(l.innpris) : 0); };
   const akt = Object.values(linjer).filter(l => !l.deleted);
-  akt.forEach(l => { l._a = num(l.antal); l._ip = inn(l); l._k = l._a * l._ip; l._t = Date.parse(l.tid || l.updatedAt || '') || 0; l._ny = !l.key || !!(cat[l.key] && cat[l.key].manuell); });
+  akt.forEach(l => { l._a = num(l.antal); l._ip = inn(l); l._k = l._a * l._ip; l._t = Date.parse(l.tid || l.updatedAt || '') || 0; const it = l.key && cat[l.key]; l._ny = !it || !!it.manuell; l._gk = l.key ? 'K:' + l.key : 'N:' + String(l.namn || '').toLowerCase().trim(); });
 
-  /* seksjonar frå planen */
   const sek = [], omr = [];
   if (plan && plan.hallar) plan.hallar.forEach(h => {
     omr.push({id:h.id, namn:h.namn});
@@ -337,20 +449,19 @@ function rekn(){
   const kjende = new Set(sek.map(s => s.id));
   const utanfor = [...new Set(akt.map(l => l.sek).filter(s => s && !kjende.has(s)))].sort(natCmp);
   if (utanfor.length){ omr.push({id:'X', namn:'Ikkje i planen'}); utanfor.forEach(id => sek.push({id, namn:'Ikkje lenger i planen', omr:'X'})); }
+  const sekNamn = Object.fromEntries(sek.map(s => [s.id, s.namn]));
 
   const naa = Date.now(), grense = naa - AKTIV_MIN * 60000;
   const perSek = {}; sek.forEach(s => perSek[s.id] = {n:0, kost:0, sist:0, andre:{}});
   const perTell = {};
-  let kost = 0, ukur = 0, ukurKost = 0, utanPris = 0, nye = 0;
+  let kost = 0, ukurKost = 0;
   const varer = new Set();
   for (const l of akt){
-    kost += l._k; varer.add(l.key || 'N:' + (l.namn || '').toLowerCase());
-    if (l.ukurant){ ukur++; ukurKost += l._k; }
-    if (!(l._ip > 0)) utanPris++;
-    if (l._ny) nye++;
+    kost += l._k; varer.add(l._gk);
+    if (l.ukurant) ukurKost += l._k;
     const ps = perSek[l.sek] || (perSek[l.sek] = {n:0, kost:0, sist:0, andre:{}});
     ps.n++; ps.kost += l._k; if (l._t > ps.sist) ps.sist = l._t;
-    if (l._t > grense && l.tellar){ ps.andre[l.tellar] = Math.max(ps.andre[l.tellar] || 0, l._t); }
+    if (l._t > grense && l.tellar) ps.andre[l.tellar] = Math.max(ps.andre[l.tellar] || 0, l._t);
     const tn = l.tellar || 'Ukjend';
     const pt = perTell[tn] || (perTell[tn] = {namn:tn, n:0, kost:0, sist:0, sek:''});
     pt.n++; pt.kost += l._k; if (l._t > pt.sist){ pt.sist = l._t; pt.sek = l.sek; }
@@ -358,53 +469,93 @@ function rekn(){
   const stSek = id => status[id] && status[id].ferdig ? 'ferdig' : (perSek[id] && perSek[id].n ? 'pab' : 'ikkje');
   const ferdig = sek.filter(s => stSek(s.id) === 'ferdig').length, pab = sek.filter(s => stSek(s.id) === 'pab').length;
   const perOmr = omr.map(o => { const ss = sek.filter(s => s.omr === o.id); return {...o, kost:ss.reduce((a, s) => a + (perSek[s.id] ? perSek[s.id].kost : 0), 0), n:ss.reduce((a, s) => a + (perSek[s.id] ? perSek[s.id].n : 0), 0), ferdig:ss.filter(s => stSek(s.id) === 'ferdig').length, tal:ss.length}; });
-
-  /* linjer per time i dag */
   const idag = new Date(); idag.setHours(0, 0, 0, 0);
   const perTime = Array(24).fill(0).map(() => ({n:0, kost:0}));
   akt.forEach(l => { if (l._t >= idag.getTime()){ const h = new Date(l._t).getHours(); perTime[h].n++; perTime[h].kost += l._k; } });
-  const sisteTime = akt.filter(l => l._t > naa - 3600000).length;
-  const aktive = Object.values(perTell).filter(t => t.sist > grense).length;
-  const feed = [...akt].sort((a, b) => b._t - a._t).slice(0, 40);
-  return {meta, last, akt, kost, varer:varer.size, ukur, ukurKost, utanPris, nye, sek, omr, perSek, perTell, perOmr, stSek, ferdig, pab, perTime, sisteTime, aktive, feed, einingar, tellarar, cat, plan};
+
+  /* kontroll */
+  const ktr = (dash().kontrollert || {})[S.telling] || {};
+  const grupper = (liste, fn) => { const m = new Map(); liste.forEach(l => { const k = fn(l); if (!m.has(k)) m.set(k, []); m.get(k).push(l); }); return m; };
+  const utanPris = [...grupper(akt.filter(l => !(l._ip > 0)), l => l._gk)].map(([gk, ls]) => ({gk, key:ls[0].key, namn:ls[0].namn, eining:ls[0].eining, antal:ls.reduce((a, l) => a + l._a, 0), ls, sek:[...new Set(ls.map(l => l.sek))].sort(natCmp)})).sort((a, b) => natCmp(a.namn, b.namn));
+  const nyeVarer = [...grupper(akt.filter(l => l._ny), l => l._gk)].map(([gk, ls]) => ({gk, key:ls[0].key, it:ls[0].key ? cat[ls[0].key] : null, namn:ls[0].namn, ls, antal:ls.reduce((a, l) => a + l._a, 0), sek:[...new Set(ls.map(l => l.sek))].sort(natCmp)})).sort((a, b) => b.ls[0]._t - a.ls[0]._t);
+  const sigL = l => `${l._a}|${l._ip}`;
+  const store = akt.filter(l => stortTal(l._a, l.eining, l._ip)).map(l => ({l, ok:ktr[l.id] && ktr[l.id].sig === sigL(l) ? ktr[l.id] : null})).sort((a, b) => b.l._k - a.l._k);
+  const dobbel = [];
+  for (const [gk, ls] of grupper(akt, l => l._gk)){
+    if (ls.length < 2) continue;
+    const perS = grupper(ls, l => l.sek);
+    const fleireTellarSamme = [...perS.values()].some(x => new Set(x.map(l => l.tellar)).size > 1);
+    const fleireSek = perS.size > 1;
+    if (!fleireTellarSamme && !fleireSek) continue;
+    const sig = ls.map(l => l.id + ':' + l._a).sort().join(',');
+    dobbel.push({gk, namn:ls[0].namn, eining:ls[0].eining, ls:[...ls].sort((a, b) => natCmp(a.sek, b.sek)), samme:fleireTellarSamme, ok:ktr['D:' + gk] && ktr['D:' + gk].sig === sig ? ktr['D:' + gk] : null, sig});
+  }
+  dobbel.sort((a, b) => (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || (b.samme ? 1 : 0) - (a.samme ? 1 : 0) || natCmp(a.namn, b.namn));
+  const ukur = akt.filter(l => l.ukurant).sort((a, b) => natCmp(a.sek, b.sek));
+  const opne = {pris:utanPris.length, nye:nyeVarer.length, store:store.filter(x => !x.ok).length, dobbel:dobbel.filter(x => !x.ok).length, ukur:ukur.length};
+  return {meta, last, akt, kost, varer:varer.size, ukurKost, sek, omr, sekNamn, perSek, perTell, perOmr, stSek, ferdig, pab, perTime, einingar, cat, plan,
+    sisteTime:akt.filter(l => l._t > naa - 3600000).length, aktive:Object.values(perTell).filter(t => t.sist > grense).length,
+    feed:[...akt].sort((a, b) => b._t - a._t).slice(0, 40), utanPris, nyeVarer, store, dobbel, ukur, opne, opneSum:opne.pris + opne.nye + opne.store + opne.dobbel};
 }
 
 /* ---------- teikning ---------- */
-function setLive(k, t){
-  const el = $('#live'); el.className = 'live ' + (k || '');
-  $('#live-t').textContent = t || (k === 'hentar' ? 'Hentar …' : k === 'feil' ? 'Feil' : 'Live');
+function bevarNokkel(i){
+  if (i.dataset.prisGk) return 'p:' + i.dataset.prisGk;
+  const rad = i.closest('[data-gk]'), sk = i.closest('.skjema[data-vk]');
+  if (rad && i.dataset.f) return 'n:' + rad.dataset.gk + ':' + i.dataset.f;
+  if (sk && i.dataset.f) return 'v:' + sk.dataset.vk + ':' + i.dataset.f;
+  return null;
 }
-let nedteljing = null, nesteHent = 0;
-function teikn(){
+function setLive(k, t){ const el = $('#live'); el.className = 'live ' + (k || ''); $('#live-t').textContent = t || (k === 'hentar' ? 'Hentar …' : k === 'feil' ? 'Feil' : 'Live'); }
+function redigerer(){
+  const a = document.activeElement;
+  if (a && $('#main').contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.id !== 'l-q' && a.id !== 'v-q') return true;
+  return !!$('#main .inp.endra') || S.lagrar > 0;
+}
+function teikn(fraHent){
   const c = cfg(); if (!c) return visOppsett();
   if (S.feil && !Object.keys(S.filer).length){
-    setLive('feil', 'Ikkje kontakt');
-    $('#main').innerHTML = `<div class="oppsett card"><h2>Fekk ikkje henta data</h2><p class="sub">${esc(S.feil)}</p><p style="font-size:14px">Repo: <b>${esc(c.owner)}/${esc(c.repo)}</b> (oppsett frå ${c.kjelde === 'app' ? 'teljeappen' : 'dashbordet'}).</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" onclick="hent()">Prøv igjen</button><button class="btn" onclick="visOppsett(true)">Endre oppsett</button></div></div>`;
+    setLive('feil', 'Ikkje kontakt'); $('#tabs').hidden = true;
+    $('#main').innerHTML = `<div class="oppsett card"><h2>Fekk ikkje henta data</h2><p class="sub">${esc(S.feil)}</p><p style="font-size:14px">Repo: <b>${esc(c.owner)}/${esc(c.repo)}</b> (oppsett frå ${c.kjelde === 'app' ? 'teljeappen' : 'dashbordet'}).</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="hent">Prøv igjen</button><button class="btn" data-act="oppsett">Endre oppsett</button></div></div>`;
     return;
   }
   if (!S.telling){ $('#main').innerHTML = `<div class="tom">Fann inga teljing i ${esc(c.owner)}/${esc(c.repo)}.</div>`; setLive('feil', 'Inga teljing'); return; }
-  const R = rekn();
-  const M = R.meta || {};
+  if (!pinSjekk()) return;
+  const R = S.R = rekn(); const M = R.meta || {};
   $('#tittel').textContent = (M.namn || 'Varetelling ' + S.telling) + ' – dashbord';
   $('#undertittel').textContent = `${M.firma || (R.plan && R.plan.bedrift) || 'Tungesvik Bygg AS'}${M.perDato ? ' · per ' + new Date(M.perDato).toLocaleDateString('nb-NO') : ''}${R.last ? ' · avslutta' : ''}`;
   document.title = `${krRund(R.kost)} kr – ${M.namn || 'varetelling'} – dashbord`;
   if (S.feil) setLive('feil', 'Feil ved henting'); else setLive('', 'Live · ' + klokke(S.sist));
-
-  /* nye linjer sidan førre henting */
+  const bk = $('#b-kontroll'); bk.hidden = false; bk.textContent = R.opneSum || '✓'; bk.className = 'badge' + (R.opneSum ? '' : ' ok');
+  const dv = driftVarsel(); const bd = $('#b-drift'); bd.hidden = !dv; bd.textContent = dv;
+  $('#tabs').hidden = false;
+  document.querySelectorAll('#tabs [data-fane]').forEach(b => b.setAttribute('aria-selected', b.dataset.fane === S.fane));
   const ids = new Set(R.akt.map(l => l.id));
   S.nyeIds = S.forrigeIds ? new Set([...ids].filter(x => !S.forrigeIds.has(x))) : new Set();
   S.forrigeIds = ids;
-
-  const tot = R.sek.length || 1;
+  if (fraHent && redigerer() && S.fane !== 'oversikt'){ $('#nydata').classList.add('vis'); return; }
+  $('#nydata').classList.remove('vis');
+  const scroll = scrollY, bevar = {};
+  document.querySelectorAll('#main .inp.endra').forEach(i => { const k = bevarNokkel(i); if (k) bevar[k] = i.value; });
   let h = '';
-  if (S.feil) h += `<div class="banner feil">⚠ Siste henting feila: ${esc(S.feil)}. Tala under er frå ${esc(klokke(S.sist))}.</div>`;
+  if (S.feil) h += `<div class="banner feil">⚠ Siste henting feila: ${esc(S.feil)}. Tala er frå ${esc(klokke(S.sist))}.</div>`;
   if (S.repo && S.repo.private === false) h += `<div class="banner feil">⚠ <b>Data-repoet er offentleg.</b> Tal og prisar kan lesast av alle. Gjer repoet privat på GitHub (Settings → Danger Zone → Change visibility).</div>`;
+  if (R.last) h += `<div class="banner info">Teljinga er avslutta. Prisar du lagrar no, blir òg skrivne inn på dei talde linjene.</div>`;
+  h += ({oversikt:visOversikt, kontroll:visKontroll, linjer:visLinjer, varer:visVarer, drift:visDrift}[S.fane] || visOversikt)(R, c);
+  $('#main').innerHTML = h;
+  document.querySelectorAll('#main .inp').forEach(i => { const k = bevarNokkel(i); if (k && k in bevar){ i.value = bevar[k]; i.classList.add('endra'); if (i.dataset.prisGk) i.dispatchEvent(new Event('input', {bubbles:true})); } });
+  if (S.fane === 'oversikt') kopleChart(R);
+  if (!fraHent) scrollTo(0, scroll);
+  $('#fot').innerHTML = `Les frå <b>${esc(c.owner)}/${esc(c.repo)}</b> (${S.repo && S.repo.private === false ? 'offentleg!' : 'privat'}) · oppsett frå ${c.kjelde === 'app' ? 'teljeappen på denne eininga' : 'dashbordet'} · lagrar som ${esc(minNamn())} · ${S.kvote != null ? `GitHub-kvote ${nf0.format(S.kvote)} av ${nf0.format(S.kvoteMax)} denne timen · ` : ''}<a href="#" data-act="oppsett">Endre oppsett</a>`;
+}
 
-  /* hovudtal + framdrift */
-  h += `<div class="grid g-hero">
+/* ===== Oversikt ===== */
+function visOversikt(R){
+  const tot = R.sek.length || 1;
+  return `<div class="grid g-hero">
     <div class="card hero">
       <div><div class="lbl">Kostverdi talt så langt</div><div class="tal">${krRund(R.kost)}<small>kr</small></div>
-      <div class="note">Innkjøpspris eks. mva${R.utanPris ? ` · ${R.utanPris} linjer manglar innkjøpspris og tel 0 kr` : ''}${R.ukur ? ` · ${R.ukur} ukurante (${krRund(R.ukurKost)} kr)` : ''}</div></div>
+      <div class="note">Innkjøpspris eks. mva${R.opne.pris ? ` · ${R.utanPris.reduce((a, g) => a + g.ls.length, 0)} linjer manglar innkjøpspris og tel 0 kr` : ''}${R.ukur.length ? ` · ${R.ukur.length} ukurante (${krRund(R.ukurKost)} kr)` : ''}</div></div>
       <div class="kpi">
         <div><b>${nf0.format(R.akt.length)}</b><span>talde linjer</span></div>
         <div><b>${nf0.format(R.varer)}</b><span>ulike varer</span></div>
@@ -417,43 +568,23 @@ function teikn(){
       <div class="big"><b>${R.ferdig} / ${R.sek.length}</b><span>ferdige${R.pab ? ` · ${R.pab} påbyrja` : ''}</span></div>
       <div class="meter" role="img" aria-label="${R.ferdig} ferdige, ${R.pab} påbyrja, ${R.sek.length - R.ferdig - R.pab} ikkje starta">${R.ferdig ? `<i class="m-ferdig" style="width:${R.ferdig / tot * 100}%"></i>` : ''}${R.pab ? `<i class="m-pab" style="width:${R.pab / tot * 100}%"></i>` : ''}<i class="m-ikkje" style="flex:1"></i></div>
       <div class="legend"><span><i class="m-ferdig"></i>✓ Ferdig ${R.ferdig}</span><span><i class="m-pab"></i>● Påbyrja ${R.pab}</span><span><i class="m-ikkje"></i>○ Ikkje starta ${R.sek.length - R.ferdig - R.pab}</span></div>
-      <p class="note" style="margin:14px 0 0;font-size:13px;color:var(--muted)">${R.sek.length - R.ferdig ? `${R.sek.length - R.ferdig} seksjonar att` : 'Alle seksjonane er ferdige ✓'}${R.last ? ' · teljinga er avslutta' : ''}</p>
+      ${R.opneSum ? `<button class="kontroll-lenkje" data-fane="kontroll">⚠ ${R.opneSum} ting å sjå over i Kontroll →</button>` : '<div class="kontroll-lenkje ok">✓ Ingenting å kontrollere no</div>'}
     </div>
-  </div>`;
-
-  /* straum + tellarar */
-  h += `<div class="grid g-2" style="margin-top:16px">
+  </div>
+  <div class="grid g-2 mt">
     <div class="card"><h2>Siste linjer</h2><p class="sub">Det som kjem inn frå telefonane og nettbrettet, nyaste først</p>${feedHTML(R)}</div>
     <div class="grid" style="align-content:start"><div class="card"><h2>Tellarar</h2><p class="sub">Grøn = har talt siste ${AKTIV_MIN} minutt</p>${tellHTML(R)}</div>
       <div class="card"><h2>Kven tel kvar no</h2><p class="sub">Siste ${AKTIV_MIN} minutt · gul = fleire tel same stad</p>${kvarHTML(R)}</div></div>
-  </div>`;
-
-  /* tempo + seksjonar */
-  h += `<div class="grid g-2b" style="margin-top:16px">
-    <div class="card"><h2>Linjer per time i dag</h2><p class="sub">Peik på ei søyle for tal og verdi</p><div class="chart" id="ch-time">${timeChart(R)}</div></div>
-    <div class="card"><h2>Kostverdi per område</h2><p class="sub">Kostverdi talt og seksjonar ferdige per hall</p><div class="omr" style="margin-top:4px">${omrRader(R)}</div></div>
-  </div>`;
-  h += `<div class="card" style="margin-top:16px"><h2>Seksjonane</h2><p class="sub">Status, linjer og kostverdi per tellestad</p>${tilesHTML(R)}</div>`;
-
-  /* drift og tryggleik */
-  h += `<h2 class="seksjon-t">Drift og tryggleik</h2><p class="seksjon-s">Om noko skulle gå gale: kva som er sjekka, og kvar kopiane ligg</p>
-  <div class="grid g-2b">
-    <div class="card"><h2>Status</h2><p class="sub">Sjekka automatisk kvar gong dashbordet hentar</p>${driftHTML(R, c)}</div>
-    <div class="card"><h2>Kvar ligg kopiane</h2><p class="sub">Fire lag – alt kan hentast tilbake</p>${kopiHTML(c)}</div>
   </div>
-  <div class="grid g-2b" style="margin-top:16px">
-    <div class="card"><h2>Om noko går gale</h2><p class="sub">Gjer dette – i denne rekkjefølgja</p>${feilHTML(c)}</div>
-    <div class="card"><h2>Einingar</h2><p class="sub">Telefonar og nettbrett som har lagra i denne teljinga</p>${einingHTML(R)}</div>
-  </div>`;
-  $('#main').innerHTML = h;
-  kopleChart(R);
-  $('#fot').innerHTML = `Les frå <b>${esc(c.owner)}/${esc(c.repo)}</b> (${S.repo && S.repo.private === false ? 'offentleg!' : 'privat'}) · oppsett frå ${c.kjelde === 'app' ? 'teljeappen på denne eininga' : 'dashbordet'} · dashbordet skriv aldri noko · ${S.kvote != null ? `GitHub-kvote ${nf0.format(S.kvote)} av ${nf0.format(S.kvoteMax)} denne timen · ` : ''}<a href="#" onclick="visOppsett(true);return false">Endre oppsett</a>`;
+  <div class="grid g-2b mt">
+    <div class="card"><h2>Linjer per time i dag</h2><p class="sub">Peik på ei søyle for tal og verdi</p><div class="chart" id="ch-time">${timeChart(R)}</div></div>
+    <div class="card"><h2>Kostverdi per område</h2><p class="sub">Kostverdi talt og seksjonar ferdige per hall</p><div class="omr">${omrRader(R)}</div></div>
+  </div>
+  <div class="card mt"><h2>Seksjonane</h2><p class="sub">Status, linjer og kostverdi per tellestad</p>${tilesHTML(R)}</div>`;
 }
-
 function omrRader(R){
   const maks = Math.max(1, ...R.perOmr.map(o => o.kost));
-  return R.perOmr.filter(o => o.tal).map(o => `<div class="omr-r" title="${esc(o.namn)}: ${o.n} linjer, ${o.ferdig} av ${o.tal} seksjonar ferdige">
-    <span class="n">${esc(o.namn)}</span><span class="hbar"><i style="width:${o.kost / maks * 100}%"></i></span><span class="v">${krRund(o.kost)} kr · ${o.ferdig}/${o.tal}</span></div>`).join('');
+  return R.perOmr.filter(o => o.tal).map(o => `<div class="omr-r" title="${esc(o.namn)}: ${o.n} linjer, ${o.ferdig} av ${o.tal} seksjonar ferdige"><span class="n">${esc(o.namn)}</span><span class="hbar"><i style="width:${o.kost / maks * 100}%"></i></span><span class="v">${krRund(o.kost)} kr · ${o.ferdig}/${o.tal}</span></div>`).join('');
 }
 function tagg(l){ return `${l.ukurant ? '<span class="chip c-ukur">Ukurant</span>' : ''}${l._ny ? '<span class="chip c-ny">Ikkje i varelista</span>' : ''}${!(l._ip > 0) ? '<span class="chip c-pris">Manglar pris</span>' : ''}`; }
 function feedHTML(R){
@@ -487,11 +618,8 @@ function tilesHTML(R){
     }).join('')}</div></div>`;
   }).join('');
 }
-
-/* søylediagram: linjer per time i dag (éin serie, éin akse) */
 function timeTimar(R){
-  const brukt = R.perTime.map((x, i) => x.n ? i : null).filter(i => i != null);
-  const naaH = new Date().getHours();
+  const brukt = R.perTime.map((x, i) => x.n ? i : null).filter(i => i != null), naaH = new Date().getHours();
   const fra = Math.min(7, ...(brukt.length ? brukt : [7])), til = Math.max(16, naaH, ...(brukt.length ? brukt : [16]));
   return Array.from({length:til - fra + 1}, (_, k) => fra + k);
 }
@@ -500,9 +628,8 @@ function timeChart(R){
   const maks = Math.max(4, ...data.map(d => d.n));
   const steg = maks <= 10 ? 2 : maks <= 25 ? 5 : maks <= 60 ? 10 : maks <= 150 ? 25 : 50, topp = Math.ceil(maks / steg) * steg;
   const W = 560, H = 220, ml = 30, mr = 6, mt = 10, mb = 26, iw = W - ml - mr, ih = H - mt - mb, bw = iw / timar.length, sw = Math.max(6, Math.min(28, bw * .56));
-  let g = '';
+  let g = '', b = '', x = '';
   for (let v = 0; v <= topp; v += steg){ const y = mt + ih - v / topp * ih; g += `<line x1="${ml}" x2="${W - mr}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${ml - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
-  let b = '', x = '';
   timar.forEach((hr, i) => {
     const d = R.perTime[hr], cx = ml + bw * i + bw / 2, hgt = d.n / topp * ih, y = mt + ih - hgt;
     if (d.n) b += `<path d="${rundaTopp(cx - sw / 2, y, sw, hgt, Math.min(4, hgt))}" fill="var(--bar)"/>`;
@@ -524,7 +651,154 @@ function kopleChart(R){
   });
 }
 
-/* ---------- drift og tryggleik ---------- */
+/* ===== Kontroll ===== */
+function visKontroll(R){
+  const o = R.opne;
+  const kort = (id, n, tekst, farge) => `<button class="kk ${n ? farge : 'gron'}" data-hopp="${id}"><b>${n ? nf0.format(n) : '✓'}</b><span>${tekst}</span></button>`;
+  let h = `<div class="kort-rad">${kort('k-pris', o.pris, 'Varer utan innkjøpspris', 'raud')}${kort('k-nye', o.nye, 'Nye varer frå teljinga', 'bla')}${kort('k-store', o.store, 'Store mengder å sjå over', 'gul')}${kort('k-dobbel', o.dobbel, 'Mogleg dobbelteljing', 'gul')}${kort('k-ukur', o.ukur, 'Ukurante linjer', 'lilla')}</div>`;
+
+  /* manglar innkjøpspris */
+  h += `<div class="card" id="k-pris"><div class="card-hd"><div><h2>Varer utan innkjøpspris</h2><p class="sub">Dei tel 0 kr i kostverdien. Skriv inn prisen per eining (eks. mva) – han blir lagra i varelista og gjeld alle linjer med vara.</p></div>
+    ${R.utanPris.length > 1 ? '<button class="btn acc" data-act="pris-alle">Lagre alle utfylte</button>' : ''}</div>`;
+  h += R.utanPris.length ? R.utanPris.map(g => `<div class="krad" data-gk="${esc(g.gk)}"><div class="info"><b>${esc(g.namn)}</b>${!g.key ? '<span class="chip c-ny">Utan vare i lista</span>' : ''}
+      <p>${qty(g.antal)} ${esc(einT(g.eining))} i ${g.ls.length} ${g.ls.length === 1 ? 'linje' : 'linjer'} · ${g.sek.map(s => `<span class="kode">${esc(s)}</span>`).join('')}${g.ls[0].merknad ? ' · 💬 ' + esc(g.ls[0].merknad) : ''}</p></div>
+    <div class="gjer"><input class="inp kr" inputmode="decimal" placeholder="kr per ${esc(einT(g.eining))}" data-pris-gk="${esc(g.gk)}" data-antal="${g.antal}" aria-label="Innkjøpspris for ${esc(g.namn)}"><span class="forh" data-forh="${esc(g.gk)}">= 0,00 kr</span><button class="btn pri lite" data-act="pris-lagre" data-gk="${esc(g.gk)}">Lagre</button></div></div>`).join('')
+    : '<div class="tom">✓ Alle talde varer har innkjøpspris.</div>';
+  h += '</div>';
+
+  /* nye varer */
+  h += `<div class="card mt" id="k-nye"><h2>Nye varer frå teljinga</h2><p class="sub">Lagde inn som «ny vare / ikkje i varelista» under teljinga. Rett namn, pris og strekkode, og trykk «Godkjenn» for å leggje vara inn i varelista. Mengda på linjene blir ikkje endra.</p>`;
+  h += R.nyeVarer.length ? R.nyeVarer.map(g => { const it = g.it || {}; const l0 = g.ls[0];
+    return `<div class="krad" data-gk="${esc(g.gk)}" style="grid-template-columns:1fr"><div class="info"><b>${esc(g.namn)}</b> <span class="muted liten">talt av ${esc([...new Set(g.ls.map(l => fornamn(l.tellar)))].join(', '))} · ${qty(g.antal)} ${esc(einT(l0.eining))} · ${g.sek.map(s => `<span class="kode">${esc(s)}</span>`).join('')}</span>${l0.merknad ? `<p>💬 ${esc(l0.merknad)}</p>` : ''}</div>
+      <div class="skjema">
+        <label>Varenamn<input class="inp" data-f="namn" value="${esc(it.namn || g.namn)}"></label>
+        <label>Innkjøpspris eks. mva<input class="inp" data-f="innpris" inputmode="decimal" value="${esc(fmtIn(num(it.innpris) > 0 ? it.innpris : (num(l0.innpris) > 0 ? l0.innpris : '')))}" placeholder="kr"></label>
+        <label>Eining<select class="inp" data-f="eining">${EININGAR.map(e => `<option value="${e}" ${e === (it.eining || l0.eining) ? 'selected' : ''}>${esc(einT(e))}</option>`).join('')}</select></label>
+        <label>Mva<select class="inp" data-f="mva">${MVA.map(m => `<option value="${m}" ${+m === +(it.mva ?? l0.mva ?? 25) ? 'selected' : ''}>${m} %</option>`).join('')}</select></label>
+        <label>Strekkode<input class="inp" data-f="ean" inputmode="numeric" value="${esc(((it.ean || [])[0]) || l0.ean || '')}" placeholder="valfri"></label>
+      </div>
+      <div class="gjer" style="justify-content:flex-end;margin-top:8px"><button class="btn lite" data-act="ny-lagre" data-gk="${esc(g.gk)}">Lagre endringar</button><button class="btn ok lite" data-act="ny-godkjenn" data-gk="${esc(g.gk)}">✓ Godkjenn – legg i varelista</button></div></div>`; }).join('')
+    : '<div class="tom">✓ Ingen nye varer som ventar.</div>';
+  h += '</div>';
+
+  /* store mengder */
+  h += `<div class="card mt" id="k-store"><h2>Store mengder og høg verdi</h2><p class="sub">Linjer med minst 1 000 (lm 3 000, m² 2 000) eller verdi over 50 000 kr. Sjå etter skrivefeil (t.d. 2 400 i staden for 24).</p>`;
+  h += R.store.length ? `<div class="tw"><table><thead><tr><th>Seksjon</th><th>Vare</th><th class="num">Mengd</th><th class="num">Innkjøpspris</th><th class="num">Kostverdi</th><th>Tellar</th><th></th></tr></thead><tbody>${R.store.map(({l, ok}) => `<tr>
+      <td><span class="kode">${esc(l.sek)}</span></td><td>${esc(l.namn)}${tagg(l)}</td><td class="num">${qty(l._a)} ${esc(einT(l.eining))}</td><td class="num">${l._ip > 0 ? kr(l._ip) : '–'}</td><td class="num"><b>${kr(l._k)}</b></td><td>${esc(fornamn(l.tellar))} <span class="muted liten">${esc(datoKl(l._t))}</span></td>
+      <td class="num">${ok ? `<span class="chip c-ok">✓ ${esc(fornamn(ok.av))}</span> <button class="btn lite" data-act="ktr-angre" data-id="${esc(l.id)}">Angre</button>` : `<button class="btn ok lite" data-act="ktr-ok" data-id="${esc(l.id)}" data-sig="${esc(l._a + '|' + l._ip)}">✓ Ser rett ut</button>`}</td></tr>`).join('')}</tbody></table></div>
+      <p class="sub" style="margin:10px 0 0">Er mengda feil, rett linja i appen (seksjonen → ✎ på linja).</p>`
+    : '<div class="tom">✓ Ingen uvanleg store linjer.</div>';
+  h += '</div>';
+
+  /* dobbelteljing */
+  h += `<div class="card mt" id="k-dobbel"><h2>Mogleg dobbelteljing</h2><p class="sub">Same vare talt av fleire i same seksjon (gul), eller same vare i fleire seksjonar (kan vere rett – vara ligg fleire stader).</p>`;
+  h += R.dobbel.length ? R.dobbel.map(d => `<div class="krad ${d.ok ? 'lagra' : ''}"><div class="info"><b>${esc(d.namn)}</b> ${d.samme ? '<span class="chip" style="background:var(--warning-t);color:var(--warning-txt)">! Fleire i same seksjon</span>' : '<span class="chip c-ny">Fleire seksjonar</span>'}
+      <p>${d.ls.map(l => `<span class="kode">${esc(l.sek)}</span>${qty(l._a)} ${esc(einT(l.eining))} (${esc(fornamn(l.tellar))} ${esc(klokke(l._t))})`).join(' · ')}</p></div>
+      <div class="gjer">${d.ok ? `<span class="chip c-ok">✓ Kontrollert av ${esc(fornamn(d.ok.av))}</span><button class="btn lite" data-act="ktr-angre" data-id="${esc('D:' + d.gk)}">Angre</button>` : `<button class="btn ok lite" data-act="ktr-ok" data-id="${esc('D:' + d.gk)}" data-sig="${esc(d.sig)}">✓ Kontrollert – rett</button>`}</div></div>`).join('')
+    : '<div class="tom">✓ Ingen moglege dobbelteljingar.</div>';
+  h += '</div>';
+
+  /* ukurante */
+  h += `<div class="card mt" id="k-ukur"><h2>Ukurante varer</h2><p class="sub">Merka ukurant i appen. Dei står på eiga liste i rapporten; nedskrivinga set du i appen (Oppsett).</p>`;
+  h += R.ukur.length ? `<div class="tw"><table><thead><tr><th>Seksjon</th><th>Vare</th><th class="num">Mengd</th><th class="num">Kostverdi</th><th>Merknad</th></tr></thead><tbody>${R.ukur.map(l => `<tr><td><span class="kode">${esc(l.sek)}</span></td><td>${esc(l.namn)}</td><td class="num">${qty(l._a)} ${esc(einT(l.eining))}</td><td class="num">${kr(l._k)}</td><td class="liten muted">${esc(l.merknad || '')}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="3">Sum ukurante</td><td class="num">${kr(R.ukurKost)}</td><td></td></tr></tfoot></table></div>` : '<div class="tom">Ingen ukurante varer.</div>';
+  return h + '</div>';
+}
+
+/* ===== Linjer ===== */
+function filtrerteLinjer(R){
+  const f = S.lf, q = f.q.trim().toLowerCase();
+  let ls = R.akt.filter(l => (!f.sek || l.sek === f.sek) && (!f.tell || l.tellar === f.tell)
+    && (!f.kun || (f.kun === 'pris' && !(l._ip > 0)) || (f.kun === 'ukur' && l.ukurant) || (f.kun === 'ny' && l._ny) || (f.kun === 'merk' && l.merknad))
+    && (!q || [l.namn, l.varenr, l.ean, l.sek, l.tellar, l.merknad].some(x => String(x || '').toLowerCase().includes(q))));
+  const k = {tid:l => l._t, sek:l => l.sek, namn:l => String(l.namn || '').toLowerCase(), antal:l => l._a, ip:l => l._ip, kost:l => l._k, tellar:l => String(l.tellar || '')}[f.sort] || (l => l._t);
+  ls.sort((a, b) => { const x = k(a), y = k(b); return (typeof x === 'number' ? x - y : natCmp(x, y)) * f.dir; });
+  return ls;
+}
+function visLinjer(R){
+  const f = S.lf, ls = filtrerteLinjer(R), vis = ls.slice(0, f.vis);
+  const sum = ls.reduce((a, l) => a + l._k, 0);
+  const tellarar = [...new Set(R.akt.map(l => l.tellar).filter(Boolean))].sort(natCmp);
+  const th = (k, t, num) => `<th class="sort${num ? ' num' : ''}" data-sort="${k}" aria-sort="${f.sort === k ? (f.dir > 0 ? 'ascending' : 'descending') : 'none'}">${t}</th>`;
+  const chip = (k, t) => `<button class="fchip" data-kun="${k}" aria-pressed="${f.kun === k}">${t}</button>`;
+  return `<div class="card"><div class="card-hd"><div><h2>Alle talde linjer</h2><p class="sub">${nf0.format(ls.length)} av ${nf0.format(R.akt.length)} linjer · ${kr(sum)} kr kostverdi</p></div>
+    <button class="btn" data-act="excel">⬇ Last ned Excel</button></div>
+    <div class="filter"><input class="inp sok" id="l-q" type="search" placeholder="Søk på vare, varenr., strekkode, merknad …" value="${esc(f.q)}">
+      <select class="inp" id="l-sek"><option value="">Alle seksjonar</option>${R.sek.map(s => `<option value="${esc(s.id)}" ${f.sek === s.id ? 'selected' : ''}>${esc(s.id)} ${esc(s.namn)}</option>`).join('')}</select>
+      <select class="inp" id="l-tell"><option value="">Alle tellarar</option>${tellarar.map(t => `<option ${f.tell === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
+    <div class="filter">${chip('', 'Alle')}${chip('pris', 'Manglar pris')}${chip('ny', 'Ikkje i varelista')}${chip('ukur', 'Ukurante')}${chip('merk', 'Med merknad')}</div>
+    ${ls.length ? `<div class="tw"><table><thead><tr>${th('tid', 'Tid')}${th('sek', 'Seksjon')}${th('namn', 'Vare')}${th('antal', 'Mengd', 1)}${th('ip', 'Innkjøpspris', 1)}${th('kost', 'Kostverdi', 1)}${th('tellar', 'Tellar')}</tr></thead><tbody>
+      ${vis.map(l => `<tr><td class="liten muted">${esc(datoKl(l._t))}</td><td><span class="kode">${esc(l.sek)}</span></td><td>${esc(l.namn)}${tagg(l)}${l.merknad ? `<div class="liten muted">💬 ${esc(l.merknad)}</div>` : ''}</td>
+        <td class="num">${qty(l._a)} ${esc(einT(l.eining))}</td><td class="num">${l._ip > 0 ? kr(l._ip) : '–'}</td><td class="num">${kr(l._k)}</td><td>${esc(fornamn(l.tellar))}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="5">Sum (${nf0.format(ls.length)} linjer)</td><td class="num">${kr(sum)}</td><td></td></tr></tfoot></table></div>
+      ${ls.length > vis.length ? `<div style="text-align:center;margin-top:12px"><button class="btn" data-act="l-fleire">Vis fleire (${nf0.format(ls.length - vis.length)} att)</button></div>` : ''}`
+    : '<div class="tom">Ingen linjer passar med filteret.</div>'}</div>`;
+}
+async function lastNedExcel(){
+  const R = S.R; if (!R) return;
+  const ls = filtrerteLinjer(R);
+  const rader = ls.map(l => ({Seksjon:l.sek, Stad:R.sekNamn[l.sek] || '', Vare:l.namn, Varenr:l.varenr || '', Strekkode:l.ean || '', Mengd:r2(l._a), Eining:einT(l.eining), 'Innkjøpspris eks. mva':l._ip > 0 ? r2(l._ip) : null, Kostverdi:r2(l._k), Tellar:l.tellar || '', Tid:l._t ? new Date(l._t).toLocaleString('nb-NO') : '', Ukurant:l.ukurant ? 'Ja' : '', 'Ikkje i varelista':l._ny ? 'Ja' : '', 'Manglar pris':l._ip > 0 ? '' : 'Ja', Merknad:l.merknad || ''}));
+  const namn = `Teljing ${S.telling} - linjer ${new Date().toISOString().slice(0, 10)}`;
+  try{
+    if (!window.XLSX) await new Promise((ok, feil) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = feil; document.head.appendChild(s); });
+    const ws = XLSX.utils.json_to_sheet(rader); ws['!cols'] = [6, 18, 44, 12, 15, 9, 7, 12, 12, 16, 17, 8, 10, 10, 30].map(w => ({wch:w}));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Linjer'); XLSX.writeFile(wb, namn + '.xlsx');
+  }catch(e){
+    const kol = Object.keys(rader[0] || {Seksjon:''});
+    const csv = '﻿' + [kol.join(';'), ...rader.map(r => kol.map(k => { const v = r[k]; return typeof v === 'number' ? String(v).replace('.', ',') : '"' + String(v ?? '').replace(/"/g, '""') + '"'; }).join(';'))].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = namn + '.csv'; a.click();
+    toast('Excel-biblioteket kunne ikkje lastast – lasta ned som CSV i staden');
+  }
+}
+
+/* ===== Varer ===== */
+function visVarer(R){
+  const f = S.vf, q = f.q.trim().toLowerCase(), toks = q.split(/\s+/).filter(Boolean);
+  const talt = {}; R.akt.forEach(l => { if (l.key){ const t = talt[l.key] || (talt[l.key] = {n:0, antal:0}); t.n++; t.antal += l._a; } });
+  let alle = Object.values(R.cat).filter(it => it && !it.deleted);
+  const tot = alle.length, utanPris = alle.filter(it => !(num(it.innpris) > 0)).length;
+  if (f.kun === 'pris') alle = alle.filter(it => !(num(it.innpris) > 0));
+  if (f.kun === 'kode') alle = alle.filter(it => !(it.ean || []).length);
+  if (f.kun === 'talt') alle = alle.filter(it => talt[it.k]);
+  if (f.kun === 'ny') alle = alle.filter(it => it.manuell);
+  if (toks.length) alle = alle.filter(it => { const s = `${it.namn} ${it.varenr || ''} ${(it.ean || []).join(' ')} ${it.kjelde || ''}`.toLowerCase(); return toks.every(t => s.includes(t)); });
+  alle.sort((a, b) => (talt[b.k] ? 1 : 0) - (talt[a.k] ? 1 : 0) || natCmp(a.namn, b.namn));
+  const vis = alle.slice(0, f.vis);
+  const chip = (k, t) => `<button class="fchip" data-vkun="${k}" aria-pressed="${f.kun === k}">${t}</button>`;
+  return `<div class="card"><h2>Varelista</h2><p class="sub">${nf0.format(tot)} varer · ${nf0.format(utanPris)} utan innkjøpspris. Trykk på ei vare for å endre pris, namn eller strekkode. Eininga endrar du i appen (då blir talde linjer rekna om).</p>
+    <div class="filter"><input class="inp sok" id="v-q" type="search" placeholder="Søk på namn, varenr., strekkode eller leverandør …" value="${esc(f.q)}"></div>
+    <div class="filter">${chip('', 'Alle')}${chip('talt', 'Talde i teljinga')}${chip('pris', 'Utan innkjøpspris')}${chip('kode', 'Utan strekkode')}${chip('ny', 'Lagde inn under teljinga')}</div>
+    ${vis.length ? `<div class="tw"><table><thead><tr><th>Vare</th><th>Varenr. / strekkode</th><th>Kjelde</th><th class="num">Talt</th><th class="num">Innkjøpspris</th></tr></thead><tbody>${vis.map(it => {
+      const t = talt[it.k], open = f.open === it.k;
+      return `<tr class="vrad${open ? ' redig' : ''}" data-vk="${esc(it.k)}"><td>${esc(it.namn)}${it.manuell ? '<span class="chip c-ny">Ny</span>' : ''}${it.utgaar ? '<span class="chip">Utgår</span>' : ''}</td><td class="liten muted">${esc(it.varenr || '')}${it.varenr && (it.ean || []).length ? ' · ' : ''}${esc((it.ean || []).join(', '))}</td><td class="liten muted">${esc(it.kjelde || 'Prisfil')}</td>
+        <td class="num">${t ? `${qty(t.antal)} ${esc(einT(it.eining))}` : '–'}</td><td class="num">${num(it.innpris) > 0 ? `<b>${kr(it.innpris)}</b> <span class="muted liten">/${esc(einT(it.eining))}</span>` : '<span class="chip c-pris">Manglar</span>'}</td></tr>
+        ${open ? `<tr class="redig"><td colspan="5"><div class="skjema" data-vk="${esc(it.k)}">
+          <label>Varenamn<input class="inp" data-f="namn" value="${esc(it.namn)}"></label>
+          <label>Innkjøpspris eks. mva (per ${esc(einT(it.eining))})<input class="inp" data-f="innpris" inputmode="decimal" value="${esc(fmtIn(it.innpris))}"></label>
+          <label>Utsalspris inkl. mva<input class="inp" data-f="pris" inputmode="decimal" value="${esc(fmtIn(it.pris))}"></label>
+          <label>Mva<select class="inp" data-f="mva">${MVA.map(m => `<option value="${m}" ${+m === +(it.mva ?? 25) ? 'selected' : ''}>${m} %</option>`).join('')}</select></label>
+          <label>Strekkodar (komma mellom)<input class="inp" data-f="ean" inputmode="numeric" value="${esc((it.ean || []).join(', '))}"></label></div>
+          <div class="gjer" style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn lite" data-act="v-lukk">Avbryt</button><button class="btn pri lite" data-act="v-lagre" data-vk="${esc(it.k)}">Lagre</button></div></td></tr>` : ''}`; }).join('')}</tbody></table></div>
+      ${alle.length > vis.length ? `<div style="text-align:center;margin-top:12px"><button class="btn" data-act="v-fleire">Vis fleire (${nf0.format(alle.length - vis.length)} att)</button></div>` : ''}`
+    : '<div class="tom">Ingen varer passar med søket.</div>'}</div>`;
+}
+
+/* ===== Drift ===== */
+function driftVarsel(){ let n = 0; if (S.feil) n++; if (S.repo && S.repo.private === false) n++; if (S.issues && S.issues.ok && S.issues.liste.length) n += S.issues.liste.length; if (S.runs && S.runs.ok && S.runs.liste[0] && S.runs.liste[0].status === 'completed' && S.runs.liste[0].conclusion !== 'success') n++; return n || ''; }
+function visDrift(R, c){
+  return `<div class="grid g-2b">
+    <div class="card"><h2>Status</h2><p class="sub">Sjekka automatisk kvar gong dashbordet hentar</p>${driftHTML(R, c)}</div>
+    <div class="card"><h2>Kvar ligg kopiane</h2><p class="sub">Fire lag – alt kan hentast tilbake</p>${kopiHTML(c)}</div>
+  </div>
+  <div class="grid g-2b mt">
+    <div class="card"><h2>Om noko går gale</h2><p class="sub">Gjer dette – i denne rekkjefølgja</p>${feilHTML(c)}</div>
+    <div class="grid" style="align-content:start"><div class="card"><h2>Einingar</h2><p class="sub">Telefonar og nettbrett som har lagra i denne teljinga</p>${einingHTML(R)}</div>
+      <div class="card"><h2>Dashbordet</h2><p class="sub">PIN-kode og namn for lagringar frå dashbordet</p>
+        <ul class="sjekk"><li><span class="ik ${dash().pin ? 'ok' : 'ad'}" aria-hidden="true">${dash().pin ? '✓' : '!'}</span><div><b>${dash().pin ? 'PIN-kode er på' : 'Ingen PIN-kode'}</b><p>${dash().pin ? 'Prisar og tal blir berre viste etter PIN – tilsette som har appen, ser dei ikkje utan koden.' : 'Lag ein PIN-kode, så tilsette ikkje ser prisane.'}</p></div></li>
+        <li><span class="ik info" aria-hidden="true">i</span><div><b>Lagrar som ${esc(minNamn())}</b><p>Namnet kjem med i historikken når du lagrar prisar og godkjenner varer.</p></div></li></ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-act="pin-endre">${dash().pin ? 'Endre PIN-kode' : 'Lag PIN-kode'}</button><button class="btn" data-act="namn-endre">Endre namn</button>${dash().pin ? '<button class="btn" data-act="pin-gloym">Lås denne eininga</button>' : ''}</div></div></div>
+  </div>`;
+}
 function ghLenkje(c, sti, tekst){ return `<a href="https://github.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${sti}" target="_blank" rel="noopener">${tekst}</a>`; }
 function driftHTML(R, c){
   const p = [];
@@ -535,7 +809,7 @@ function driftHTML(R, c){
   if (sc){ const t = sc.commit && sc.commit.author && sc.commit.author.date, gml = Date.now() - Date.parse(t) > 3 * 3600000;
     punkt(gml ? 'info' : 'ok', 'Siste lagring frå einingane', `${esc(datoKl(t))} (${esc(sidan(t))}): «${esc((sc.commit.message || '').split('\n')[0])}»`, gml ? 'Ingen har lagra dei siste tre timane – det er normalt når ingen tel.' : ''); }
   if (S.runs){
-    if (!S.runs.ok) punkt('info', 'Backup-sjekken (kvar 3. time)', `Nøkkelen kan ikkje lese Actions (${esc(S.runs.status || '')}), så dashbordet ser ikkje resultatet. Sjå sjølv: ${ghLenkje(c, '/actions/workflows/backup.yml', 'Actions → Backup')}.`, 'Vil du sjå det her: gi nøkkelen lesetilgang til «Actions» på GitHub.');
+    if (!S.runs.ok) punkt('info', 'Backup-sjekken (kvar 3. time)', `Nøkkelen kan ikkje lese Actions, så dashbordet ser ikkje resultatet. Sjå sjølv: ${ghLenkje(c, '/actions/workflows/backup.yml', 'Actions → Backup')}.`, 'Vil du sjå det her: gi nøkkelen lesetilgang til «Actions» på GitHub.');
     else { const r0 = S.runs.liste[0];
       if (!r0) punkt('ad', 'Backup-sjekken har ikkje køyrt enno', `Han køyrer kvar 3. time. ${ghLenkje(c, '/actions/workflows/backup.yml', 'Opne på GitHub')}.`);
       else { const ok = r0.conclusion === 'success', pag = r0.status !== 'completed';
@@ -546,8 +820,6 @@ function driftHTML(R, c){
     else if (!S.issues.liste.length) punkt('ok', 'Ingen opne varsel', 'Backup-sjekken har ikkje funne noko som har forsvunne.');
     else punkt('feil', `${S.issues.liste.length} ope varsel`, S.issues.liste.map(i => `<a href="${esc(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a> (${esc(datoKl(i.created_at))})`).join('<br>'), 'Les varselet. Er alt i orden (t.d. etter ei nullstilling du gjorde med vilje), lukk saka på GitHub.');
   }
-  if (R.utanPris) punkt('ad', `${R.utanPris} linjer manglar innkjøpspris`, 'Dei tel 0 kr i kostverdien. Set prisen i appen: Rapport → «Manglar innkjøpspris».');
-  if (R.nye) punkt('info', `${R.nye} linjer med varer som ikkje er i varelista`, 'Lagde inn som ny vare under teljinga. Sjå over namn og pris i appen.');
   if (S.kvote != null && S.kvote < 800) punkt('ad', 'GitHub-kvoten er låg', `${nf0.format(S.kvote)} av ${nf0.format(S.kvoteMax)} kall att denne timen. Appane ventar sjølv om han går tom – ingenting blir borte.`);
   return `<ul class="sjekk">${p.join('')}</ul>`;
 }
@@ -575,39 +847,217 @@ function einingHTML(R){
   return `<table class="dev"><thead><tr><th>Eining</th><th>Sist brukt av</th><th class="num">Sist lagra</th></tr></thead><tbody>${d.map(x => `<tr class="${Date.parse(x.skrive) < gml ? 'gammal' : ''}"><td><code>${esc(x.id)}</code></td><td>${esc(x.av)}</td><td class="num">${esc(datoKl(x.skrive))}</td></tr>`).join('')}</tbody></table>`;
 }
 
+/* ---------- lagring ---------- */
+async function lagreVarer(endringar, melding){
+  const c = cfg(), sti = c.d + '/vareliste.json', no = nowISO();
+  await endreFil(c, sti, vl => {
+    if (!vl || !vl.items) throw new Error('Fann ikkje varelista');
+    for (const k in endringar){ const gml = vl.items[k], e = endringar[k];
+      if (!gml){ if (e.k === k) vl.items[k] = {...e, updatedAt:no}; continue; }
+      vl.items[k] = {...gml, ...e, updatedAt:no}; }
+    return vl;
+  }, melding);
+}
+/* linjer blir lagra i ei eiga fil per seksjon (<seksjon>__dashbord.json); appane slår saman per linje, nyaste vinn */
+async function lagreLinjer(linjer, melding){
+  const c = cfg(), per = {}, no = nowISO();
+  linjer.forEach(l => (per[l.sek] || (per[l.sek] = [])).push(l));
+  for (const sek in per){
+    const sti = `${c.d}/telling-${S.telling}/${sek}__dashbord.json`;
+    await endreFil(c, sti, j => {
+      const f = j || {v:2, telling:S.telling, eining:'dashbord', sek, linjer:{}, varer:{}};
+      f.av = minNamn(); f.skrive = no; f.linjer = f.linjer || {};
+      per[sek].forEach(l => { const {_a, _ip, _k, _t, _ny, _gk, ...rein} = l; f.linjer[l.id] = {...rein, updatedAt:no, endraAv:minNamn()}; });
+      return f;
+    }, melding);
+  }
+}
+async function lagreDash(endre, melding){ const c = cfg(); await endreFil(c, c.d + '/dashbord.json', j => endre(j || {v:1, kontrollert:{}}), melding); }
+async function medLagring(knapp, fn){
+  S.lagrar++; const t = knapp ? knapp.textContent : ''; if (knapp){ knapp.disabled = true; knapp.textContent = 'Lagrar …'; }
+  try{ await fn(); return true; }
+  catch(e){ toast(e.message || String(e), true); if (knapp){ knapp.disabled = false; knapp.textContent = t; } return false; }
+  finally{ S.lagrar--; }
+}
+async function lagrePrisar(gks, knapp){
+  const R = S.R, endr = {}, linjer = [], namn = [];
+  for (const gk of gks){
+    const g = R.utanPris.find(x => x.gk === gk); const inp = document.querySelector(`[data-pris-gk="${CSS.escape(gk)}"]`);
+    const v = r2(num(inp && inp.value)); if (!g || !(v > 0)) continue;
+    namn.push(g.namn);
+    if (g.key && R.cat[g.key]) endr[g.key] = {innpris:v};
+    if (!g.key || R.last) g.ls.forEach(l => linjer.push({...l, innpris:v}));
+  }
+  if (!namn.length) return toast('Skriv inn ein pris først', true);
+  const ok = await medLagring(knapp, async () => {
+    if (Object.keys(endr).length) await lagreVarer(endr, `Dashbord: innkjøpspris for ${namn.length} ${namn.length === 1 ? 'vare' : 'varer'} (${minNamn()})`);
+    if (linjer.length) await lagreLinjer(linjer, `Dashbord: innkjøpspris på linjer (${minNamn()})`);
+  });
+  if (ok){ toast(`Lagra innkjøpspris for ${namn.length === 1 ? namn[0] : namn.length + ' varer'}`); teikn(); }
+}
+function lesSkjema(el){ const v = {}; el.querySelectorAll('[data-f]').forEach(i => v[i.dataset.f] = i.value); return v; }
+async function lagreNyVare(gk, godkjenn, knapp){
+  const R = S.R, g = R.nyeVarer.find(x => x.gk === gk); if (!g) return;
+  const rad = knapp.closest('.krad'), v = lesSkjema(rad);
+  const namn = String(v.namn || '').trim(); if (!namn) return toast('Varenamnet kan ikkje vere tomt', true);
+  const ip = num(v.innpris), ean = String(v.ean || '').replace(/\D/g, '');
+  const endr = {namn, eining:v.eining, mva:+v.mva};
+  if (ip > 0) endr.innpris = r2(ip);
+  if (godkjenn){ endr.manuell = false; endr.kjelde = `Lagt inn under teljinga ${S.telling}`; }
+  const it = g.key && R.cat[g.key];
+  if (it){ const e0 = it.ean || []; endr.ean = ean ? [ean, ...e0.filter(x => x !== ean)] : e0; }
+  const linjer = g.ls.filter(l => l.namn !== namn || l.eining !== v.eining || +l.mva !== +v.mva || (ean && l.ean !== ean) || (!it && ip > 0 && num(l.innpris) !== r2(ip)))
+    .map(l => ({...l, namn, eining:v.eining, mva:+v.mva, ...(ean ? {ean} : {}), ...(ip > 0 && (!it || R.last) ? {innpris:r2(ip)} : {})}));
+  let nyK = null;
+  if (!it && godkjenn){
+    nyK = ean ? 'E' + ean : 'M' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    if (R.cat[nyK] && !R.cat[nyK].deleted) return toast('Det finst alt ei vare med den strekkoden – søk ho opp under Varer', true);
+    g.ls.forEach(l => { const x = linjer.find(y => y.id === l.id); if (x) x.key = nyK; else linjer.push({...l, key:nyK}); });
+  }
+  const ok = await medLagring(knapp, async () => {
+    if (it) await lagreVarer({[g.key]:endr}, `Dashbord: ${godkjenn ? 'godkjent' : 'retta'} ny vare «${namn}» (${minNamn()})`);
+    if (nyK) await lagreVarer({[nyK]:{k:nyK, varenr:'', ean:ean ? [ean] : [], namn, pris:null, innpris:ip > 0 ? r2(ip) : null, mva:+v.mva, eining:v.eining, manuell:false, kjelde:`Lagt inn under teljinga ${S.telling}`, deleted:false}}, `Dashbord: ny vare «${namn}» i varelista (${minNamn()})`);
+    if (linjer.length) await lagreLinjer(linjer, `Dashbord: retta linjer for «${namn}» (${minNamn()})`);
+  });
+  if (ok) rad.querySelectorAll('.endra').forEach(i => i.classList.remove('endra'));
+  if (ok){ toast(godkjenn ? `«${namn}» er lagd inn i varelista` : `Lagra «${namn}»`); teikn(); }
+}
+async function kontrollMerk(id, sig, knapp, angre){
+  const ok = await medLagring(knapp, () => lagreDash(d => {
+    d.kontrollert = d.kontrollert || {}; const t = d.kontrollert[S.telling] = d.kontrollert[S.telling] || {};
+    if (angre) delete t[id]; else t[id] = {av:minNamn(), tid:nowISO(), sig};
+    return d;
+  }, `Dashbord: ${angre ? 'angra kontroll' : 'kontrollert'} (${minNamn()})`));
+  if (ok) teikn();
+}
+async function lagreVare(k, knapp){
+  const R = S.R, it = R.cat[k]; if (!it) return;
+  const v = lesSkjema(document.querySelector(`.skjema[data-vk="${CSS.escape(k)}"]`));
+  const namn = String(v.namn || '').trim(); if (!namn) return toast('Varenamnet kan ikkje vere tomt', true);
+  const endr = {namn, mva:+v.mva, ean:String(v.ean || '').split(/[,;\s]+/).map(x => x.replace(/\D/g, '')).filter(Boolean)};
+  const ip = num(v.innpris), pr = String(v.pris || '').trim();
+  endr.innpris = ip > 0 ? r2(ip) : null; endr.pris = pr === '' ? null : r2(num(pr));
+  const linjer = R.akt.filter(l => l.key === k && (l.namn !== namn || +l.mva !== +v.mva || R.last)).map(l => ({...l, namn, mva:+v.mva, ...(R.last && ip > 0 ? {innpris:r2(ip)} : {})}));
+  const ok = await medLagring(knapp, async () => {
+    await lagreVarer({[k]:endr}, `Dashbord: endra «${namn}» (${minNamn()})`);
+    if (linjer.length) await lagreLinjer(linjer, `Dashbord: retta linjer for «${namn}» (${minNamn()})`);
+  });
+  if (ok){ S.vf.open = null; toast(`Lagra «${namn}»`); teikn(); }
+}
+
+/* ---------- PIN ---------- */
+function pinSjekk(){
+  const d = dash();
+  if (!d.pin){ visPin('lag'); return false; }
+  if (lsRaw(K.pin) === d.pin.hash){ S.pinOk = true; return true; }
+  visPin('inn'); return false;
+}
+function visPin(modus){
+  setLive('last', 'Låst'); $('#tabs').hidden = true; $('#undertittel').textContent = 'Låst – skriv inn PIN-koden';
+  const lag = modus === 'lag' || modus === 'endre';
+  $('#main').innerHTML = `<div class="oppsett card">
+    <h2>${modus === 'inn' ? 'Skriv inn PIN-koden' : modus === 'endre' ? 'Ny PIN-kode' : 'Lag ein PIN-kode for dashbordet'}</h2>
+    <p class="sub">${modus === 'inn' ? 'Dashbordet viser prisar og kostverdi, og er berre for administrator.' : 'Telefonane til dei tilsette er kopla til same data. Med PIN-kode ser dei ikkje prisane i dashbordet, sjølv om dei opnar sida. Koden blir hugsa på denne eininga.'}</p>
+    <label for="p1">${lag ? 'Ny PIN-kode (4–8 siffer)' : 'PIN-kode'}</label><input id="p1" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+    ${lag ? '<label for="p2">Skriv han ein gong til</label><input id="p2" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"><label for="p-namn">Namnet ditt (blir med i historikken når du lagrar)</label><input id="p-namn" type="text" value="' + esc(minNamn() === 'Administrator' ? '' : minNamn()) + '" autocomplete="off">' : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" id="p-ok">${lag ? 'Lagre PIN-koden' : 'Opne'}</button>${modus === 'endre' ? '<button class="btn" id="p-avbryt">Avbryt</button>' : ''}</div>
+    <p class="sub" style="margin-top:14px">${modus === 'inn' ? 'Gløymt koden? Han kan endrast frå ei eining der dashbordet alt er opna (Drift → Endre PIN-kode).' : 'PIN-koden hindrar at nokon ser prisane ved eit uhell. Han er ikkje eit fullt vern: den som har nøkkelen til data-repoet, kan lese dataa direkte.'}</p>
+  </div>`;
+  const p1 = $('#p1'); setTimeout(() => p1.focus(), 50);
+  const ok = async () => {
+    const a = p1.value.trim();
+    if (!/^\d{4,8}$/.test(a)) return toast('PIN-koden må vere 4–8 siffer', true);
+    if (lag){
+      if (a !== $('#p2').value.trim()) return toast('Dei to kodane er ikkje like', true);
+      const nm = $('#p-namn').value.trim(); if (nm) lsSet(K.namn, nm);
+      const salt = crypto.getRandomValues(new Uint32Array(2)).join('-'), hash = await sha256(salt + ':' + a);
+      const lagra = await medLagring($('#p-ok'), () => lagreDash(d => { d.pin = {salt, hash, av:minNamn(), tid:nowISO()}; return d; }, `Dashbord: ${modus === 'endre' ? 'ny' : 'la til'} PIN-kode (${minNamn()})`));
+      if (!lagra) return;
+      lsSet(K.pin, hash); toast('PIN-koden er lagra'); teikn();
+    } else {
+      const d = dash(), hash = await sha256(d.pin.salt + ':' + a);
+      if (hash !== d.pin.hash){ p1.value = ''; return toast('Feil PIN-kode', true); }
+      lsSet(K.pin, hash); teikn();
+    }
+  };
+  $('#p-ok').onclick = ok; p1.onkeydown = e => { if (e.key === 'Enter') lag ? $('#p2').focus() : ok(); };
+  const av = $('#p-avbryt'); if (av) av.onclick = () => teikn();
+}
+
 /* ---------- oppsett ---------- */
 function visOppsett(endre){
   const c = cfg();
   if (c && !endre) return;
-  setLive('feil', 'Ikkje kopla til');
-  const app = lsJSON('tb-github');
+  setLive('feil', 'Ikkje kopla til'); $('#tabs').hidden = true;
+  const app = lsJSON('tb-github'), eigen = lsJSON(K.gh) || app || {};
   $('#main').innerHTML = `<div class="oppsett card">
     <h2>Kople dashbordet til data-repoet</h2>
-    <p class="sub">Dashbordet les berre – det skriv aldri noko. Det enklaste er å opne dashbordet på same eining og nettlesar som teljeappen er kopla til; då blir oppsettet henta automatisk${app && app.owner ? ` (fann <b>${esc(app.owner)}/${esc(app.repo)}</b> frå appen)` : ''}.</p>
+    <p class="sub">Det enklaste er å opne dashbordet på same eining og nettlesar som teljeappen er kopla til; då blir oppsettet henta automatisk${app && app.owner ? ` (fann <b>${esc(app.owner)}/${esc(app.repo)}</b> frå appen)` : ''}.</p>
     <label for="o-lenkje">Lim inn koplingslenkja frå appen (QR-koden «Kople til telefon»)</label>
     <input id="o-lenkje" type="url" placeholder="https://…?kople=…" autocomplete="off">
     <p class="sub" style="margin:14px 0 0">Eller fyll ut sjølv:</p>
-    <label for="o-eigar">Eigar</label><input id="o-eigar" type="text" value="${esc((lsJSON(K.gh) || app || {}).owner || '')}" autocomplete="off">
-    <label for="o-repo">Data-repo (privat)</label><input id="o-repo" type="text" value="${esc((lsJSON(K.gh) || app || {}).repo || '')}" autocomplete="off">
-    <label for="o-tok">Nøkkel (fine-grained, lesetilgang held)</label><input id="o-tok" type="password" autocomplete="off" placeholder="github_pat_…">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" id="o-lagre">Kople til</button>${lsJSON(K.gh) ? '<button class="btn" id="o-glom">Gløym oppsettet i dashbordet</button>' : ''}${c ? '<button class="btn" onclick="teikn()">Avbryt</button>' : ''}</div>
-    <p class="sub" style="margin-top:14px">Nøkkelen blir lagra berre i denne nettlesaren.</p>
+    <label for="o-eigar">Eigar</label><input id="o-eigar" type="text" value="${esc(eigen.owner || '')}" autocomplete="off">
+    <label for="o-repo">Data-repo (privat)</label><input id="o-repo" type="text" value="${esc(eigen.repo || '')}" autocomplete="off">
+    <label for="o-tok">Nøkkel (fine-grained, «Contents: Read and write» for å kunne lagre prisar)</label><input id="o-tok" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" id="o-lagre">Kople til</button>${lsJSON(K.gh) ? '<button class="btn" id="o-glom">Gløym oppsettet i dashbordet</button>' : ''}${c ? '<button class="btn" data-act="teikn">Avbryt</button>' : ''}</div>
+    <p class="sub" style="margin-top:14px">Nøkkelen blir berre lagra i denne nettlesaren.</p>
   </div>`;
   $('#o-lagre').onclick = () => {
     const p = frKopleLenkje($('#o-lenkje').value);
     const owner = p ? p.o : $('#o-eigar').value.trim(), repo = p ? p.r : $('#o-repo').value.trim(), tok = p ? p.t : $('#o-tok').value.trim();
-    if (!owner || !repo || !tok){ alertBox('Fyll ut eigar, repo og nøkkel – eller lim inn koplingslenkja.'); return; }
-    try{ localStorage.setItem(K.gh, JSON.stringify({owner, repo, branch:(p && p.b) || 'main', dir:(p && p.d) || 'data'})); localStorage.setItem(K.tok, tok); }catch(e){}
+    if (!owner || !repo || !tok) return toast('Fyll ut eigar, repo og nøkkel – eller lim inn koplingslenkja', true);
+    lsSet(K.gh, {owner, repo, branch:(p && p.b) || 'main', dir:(p && p.d) || 'data'}); lsSet(K.tok, tok);
     S.filer = {}; S.repo = null; S.runs = null; S.forrigeIds = null; hent();
   };
   const g = $('#o-glom'); if (g) g.onclick = () => { try{ localStorage.removeItem(K.gh); localStorage.removeItem(K.tok); }catch(e){} S.filer = {}; S.repo = null; S.runs = null; cfg() ? hent() : visOppsett(); };
 }
-function alertBox(t){ const b = document.createElement('div'); b.className = 'banner feil'; b.textContent = t; const o = $('.oppsett'); if (o) o.prepend(b); setTimeout(() => b.remove(), 5000); }
+
+/* ---------- hendingar ---------- */
+function byttFane(f){ if (!f) return; S.fane = f; history.replaceState(null, '', '#' + f); teikn(); scrollTo(0, 0); }
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-fane]'); if (b) byttFane(b.dataset.fane); });
+$('#oppdater').onclick = () => hent();
+$('#nydata').onclick = () => { $('#nydata').classList.remove('vis'); document.querySelectorAll('#main .inp.endra').forEach(i => i.classList.remove('endra')); teikn(); };
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act],[data-fane],[data-hopp],[data-sort],[data-kun],[data-vkun],.vrad'); if (!t || !$('#main').contains(t) && !$('#fot').contains(t)) return;
+  if (t.dataset.fane && !t.closest('#tabs')) return byttFane(t.dataset.fane);
+  if (t.dataset.hopp){ const m = document.getElementById(t.dataset.hopp); if (m) m.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if (t.dataset.sort){ const k = t.dataset.sort; S.lf.dir = S.lf.sort === k ? -S.lf.dir : (['namn', 'sek', 'tellar'].includes(k) ? 1 : -1); S.lf.sort = k; return teikn(); }
+  if (t.dataset.kun != null && t.classList.contains('fchip')){ S.lf.kun = t.dataset.kun; S.lf.vis = 200; return teikn(); }
+  if (t.dataset.vkun != null){ S.vf.kun = t.dataset.vkun; S.vf.vis = 60; S.vf.open = null; return teikn(); }
+  if (t.classList.contains('vrad')){ S.vf.open = S.vf.open === t.dataset.vk ? null : t.dataset.vk; return teikn(); }
+  const a = t.dataset.act; e.preventDefault();
+  if (a === 'hent') return hent();
+  if (a === 'teikn') return teikn();
+  if (a === 'oppsett') return visOppsett(true);
+  if (a === 'pris-lagre') return lagrePrisar([t.dataset.gk], t);
+  if (a === 'pris-alle') return lagrePrisar([...document.querySelectorAll('[data-pris-gk]')].filter(i => num(i.value) > 0).map(i => i.dataset.prisGk), t);
+  if (a === 'ny-lagre') return lagreNyVare(t.dataset.gk, false, t);
+  if (a === 'ny-godkjenn') return lagreNyVare(t.dataset.gk, true, t);
+  if (a === 'ktr-ok') return kontrollMerk(t.dataset.id, t.dataset.sig, t, false);
+  if (a === 'ktr-angre') return kontrollMerk(t.dataset.id, '', t, true);
+  if (a === 'excel') return lastNedExcel();
+  if (a === 'l-fleire'){ S.lf.vis += 300; return teikn(); }
+  if (a === 'v-fleire'){ S.vf.vis += 100; return teikn(); }
+  if (a === 'v-lukk'){ S.vf.open = null; return teikn(); }
+  if (a === 'v-lagre') return lagreVare(t.dataset.vk, t);
+  if (a === 'pin-endre') return visPin('endre');
+  if (a === 'pin-gloym'){ try{ localStorage.removeItem(K.pin); }catch(e){} return teikn(); }
+  if (a === 'namn-endre'){ const n = (window.prompt('Namnet ditt (blir med i historikken når du lagrar):', minNamn()) || '').trim(); if (n){ lsSet(K.namn, n); teikn(); } }
+});
+let sokT = null;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'l-q' || t.id === 'v-q'){ clearTimeout(sokT); sokT = setTimeout(() => { if (t.id === 'l-q'){ S.lf.q = t.value; S.lf.vis = 200; } else { S.vf.q = t.value; S.vf.vis = 60; S.vf.open = null; } const pos = t.selectionStart; teikn(); const n = document.getElementById(t.id); if (n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(x){} } }, 220); return; }
+  if (t.dataset.prisGk){ const v = num(t.value), el = document.querySelector(`[data-forh="${CSS.escape(t.dataset.prisGk)}"]`); if (el) el.textContent = '= ' + kr(v * num(t.dataset.antal)) + ' kr'; t.classList.toggle('endra', !!t.value); return; }
+  if (t.classList.contains('inp')) t.classList.add('endra');
+});
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'l-sek'){ S.lf.sek = t.value; S.lf.vis = 200; teikn(); } if (t.id === 'l-tell'){ S.lf.tell = t.value; S.lf.vis = 200; teikn(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.prisGk){ e.preventDefault(); lagrePrisar([e.target.dataset.prisGk], e.target.parentElement.querySelector('[data-act="pris-lagre"]')); } });
 
 /* ---------- start og automatisk oppdatering ---------- */
-$('#oppdater').onclick = () => hent();
+S.fane = ['oversikt', 'kontroll', 'linjer', 'varer', 'drift'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'oversikt';
 setInterval(() => { if (document.visibilityState === 'visible' && cfg()) hent(); }, OPPDATER_MS);
-setInterval(() => { if (S.sist && !S.hentar && !S.feil) $('#live-t').textContent = 'Live · ' + klokke(S.sist); }, 15000);
+setInterval(() => { if (S.sist && !S.hentar && !S.feil && S.pinOk) $('#live-t').textContent = 'Live · ' + klokke(S.sist); }, 15000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cfg() && (!S.sist || Date.now() - S.sist > 20000)) hent(); });
 window.addEventListener('online', () => cfg() && hent());
 window.addEventListener('scroll', () => $('#tip').classList.remove('vis'), {passive:true});
