@@ -1,47 +1,71 @@
-# Dashbord – varetelling Tungesvik Bygg
+# Kontrollsenter – varetelling Tungesvik Bygg
 
-Live-oversikt over varetellinga: kostverdi talt så langt, framdrift per seksjon og hall, tellarar og kven som tel kvar no, linjene som kjem inn, og ein eigen del for drift og tryggleik (backup, varsel, einingar og kva ein gjer om noko går gale).
+Administrasjonsdashbord for varetellinga. Det les og skriv same data som teljeappen, så endringar går begge vegar: det du rettar her, dukkar opp i appane ved neste synk, og det teljarane registrerer, dukkar opp her utan at du treng å laste sida på nytt.
 
 **Adresse:** https://kristoffertungesvik-stack.github.io/Tungesvik-Bygg-dashboard/
 
-## Tryggleik
+## Sidene
 
-- Dette repoet inneheld **berre kode** – ingen tal, prisar eller varelister.
-- Dashbordet **les** frå det private data-repoet (`tungesvik-bygg-data`) via GitHub-API-et og **skriv aldri** noko.
-- Oppsettet blir henta frå teljeappen i same nettlesar (same nøkkel som appen), frå ei koplingslenkje (QR-koden «Kople til telefon» i appen), eller frå felt du fyller ut sjølv. Nøkkelen blir berre lagra i nettlesaren.
-- Er data-repoet offentleg, viser dashbordet ei raud åtvaring.
-- **PIN-kode:** Dashbordet viser prisar og er for administrator. Første gong blir du beden om å lage ein PIN-kode (lagra som SHA-256 med salt i `data/dashbord.json` i det private repoet). Kvar eining må skrive han inn éin gong. Telefonane til dei tilsette er kopla til same data, så PIN-koden hindrar at dei ser prisane ved eit uhell – det er ikkje eit fullt vern, sidan nøkkelen gir tilgang til repoet.
+| Side | Innhald |
+|---|---|
+| Oversikt | Kostverdi med verdigrunnlag, klikkbare nøkkeltal, framdrift, tempo i dag, seksjonar som krev oppfølging, siste hendingar, sjekkliste, mest verdifulle varer |
+| Live varetelling | Kven tel no, kvar dei er og siste vare, seksjonar som pågår, straum av hendingar, stillstand |
+| Seksjonar | Fliser eller tabell med status i farge (grå ikkje starta, blå pågår, grøn ferdig, oransje krev oppfølging, raud feil). Detaljside per seksjon med linjer, avvik, historikk og knappar for *Merk ferdig*, *Godkjenn* og *Opne att* (grunn påkravd) |
+| Teljarar | Linjer, varer, seksjonar, kostverdi og tempo per person. Detaljside med linjene og historikken |
+| Alle varer | Linjer eller per vare. Søk, filter (seksjon, gruppe, tellar, eining, pris, merke), sortering, kolonneval, fast tabellhovud, summar, sider, redigering i cella (mengd og pris), fleirval med masseendring (flytt, ukurant, slett, pris, varegruppe), Excel/CSV av det som er filtrert. Trykk på ei vare for alle linjene, prishistorikk og historikk |
+| Varer utan pris | Arbeidsflate: skriv pris, trykk Enter, neste vare. Viser verdien med ein gong og kor mykje totalen aukar. **0 kr tel som manglande pris** |
+| Økonomi | Verdigrunnlaget forklart, fordeling per varegruppe, område, seksjon og tellar, per mva-sats, dei 25 mest verdifulle varene |
+| Avvik og kontroll | Feil og avvik med handlingar (rett linja, legg inn pris, sjå linjene, merk kontrollert med notat, angre) |
+| Rapportar | Full varetelling, økonomisk rapport, per seksjon, per tellar, per varegruppe, utan pris, avvik, endringshistorikk – Excel, PDF og CSV |
+| Aktivitetslogg | Alle hendingar med gamal og ny verdi, filter på type, person, seksjon og periode, Excel |
+| Ferdigstilling | Sjekkliste, godkjenning av seksjonar, *Godkjenn og lås* (PIN), *Opne att* (PIN og grunn), sluttrapport, historikk |
+| Innstillingar | Namn, tema, oppdateringsintervall, kontrollgrenser, PIN-kode, drift og backup, einingar |
 
-## Lagring frå dashbordet
+## Kontrollane
 
-Under **Kontroll** og **Varer** kan du lagre innkjøpsprisar, rette og godkjenne nye varer frå teljinga og merke store mengder / dobbelteljing som kontrollerte. Dashbordet skriv då til:
+Ugyldig eller 0 mengd, linjer utan seksjon eller namn, ukjend eining, eining ulik varelista, unormalt høg mengd eller verdi, uvanleg høg einingspris, same vare talt av fleire i same seksjon, same vare registrert fleire gonger innan 10 minutt, tidspunkt fram i tid (feil klokke), filer som ikkje kan lesast, påbyrja seksjonar utan aktivitet. **Same vare i ulike seksjonar er normalt** og blir berre vist som info. Grensene kan endrast under Innstillingar.
+
+## Lagring
 
 | Fil i data-repoet | Kva |
 |---|---|
-| `data/vareliste.json` | Pris, namn, mva, strekkode og godkjenning per vare (`updatedAt` = no, så appane tek det i bruk) |
-| `data/telling-<id>/<seksjon>__dashbord.json` | Retta linjer (namn, pris på linjer utan vare eller når teljinga er avslutta). Appane slår saman per linje, nyaste vinn |
-| `data/dashbord.json` | PIN-koden (hash) og kva som er merka kontrollert |
+| `data/vareliste.json` | Innkjøpspris (med `prisHist`: kven, når, frå og til), varegruppe |
+| `data/telling-<id>/<seksjon>__dashbord.json` | Retta, flytta og sletta linjer. Kvar endring lagrar førre verdi i `hist` på linja |
+| `data/telling-<id>/_meta__dashbord.json` | Seksjonsstatus (ferdig, godkjend, opna med grunn) og låsing av teljinga |
+| `data/dashbord.json` | PIN-kode (hash), kontrollerte avvik, kontrollgrenser, logg og historikk for låsing |
 
-Kvar lagring les fila på nytt rett før og prøver igjen om nokon har lagra samstundes, så ingenting frå appane blir skrive over. Nøkkelen må ha **Contents: Read and write** (same som appen).
+Appane slår saman per linje, vare og seksjon etter `updatedAt` – nyaste vinn. Kvar lagring les fila rett før og prøver på nytt om nokon har lagra samstundes. Har nokon endra ei linje medan du redigerte, får du spørsmål før noko blir skrive over.
 
-## Kva som blir vist
+Ved låsing blir dagens innkjøpspris frosen på kvar linje, slik appen òg gjer.
 
-| Del | Innhald |
-|---|---|
-| Hovudtal | Kostverdi (innkjøpspris eks. mva, same utrekning som appen), linjer, ulike varer, linjer siste time, kor mange som tel no |
-| Framdrift | Seksjonar ferdige / påbyrja / ikkje starta |
-| Siste linjer | Dei 40 nyaste linjene, nye blinkar |
-| Tellarar og «kven tel kvar no» | Linjer og kostverdi per tellar, aktive siste 20 min, åtvaring når fleire tel same stad |
-| Linjer per time i dag, kostverdi per område | Tempo og fordeling per hall |
-| Seksjonane | Status for kvar tellestad |
-| Kontroll | Varer utan innkjøpspris (skriv inn pris), nye varer frå teljinga (rett og godkjenn), store mengder, mogleg dobbelteljing, ukurante |
-| Linjer | Alle linjer med søk, filter, sortering og nedlasting til Excel |
-| Varer | Søk i heile varelista og endre pris, namn, mva og strekkode |
-| Drift og tryggleik | Kontakt, privat repo, siste lagring, backup-køyring (Actions), opne varsel (issues), einingar, kvar kopiane ligg, kva ein gjer ved feil |
+## Tryggleik
 
-Dashbordet hentar på nytt kvart minutt (berre filer som er endra) og når fana blir vist att.
+- Repoet inneheld **berre kode** – ingen tal, prisar eller varelister.
+- Kontrollsenteret er berre for administrator og krev PIN-kode (SHA-256 med salt). Låsing og opning av teljinga krev PIN på nytt.
+- Tilsette ser ikkje prisar i appen, og kan ikkje opne ein seksjon som er godkjend.
+- Nøkkelen blir berre lagra i nettlesaren. Er data-repoet offentleg, viser kontrollsenteret ei raud åtvaring.
 
-Backup og varsel blir viste direkte om nøkkelen har lesetilgang til **Actions** og **Issues**. Utan det viser dashbordet lenkjer til sidene på GitHub.
+## Avgrensingar (ærleg)
+
+- Det finst ingen eigen tenar. «Sanntid» er at sida spør GitHub kvart 15. sekund (kan endrast). Uendra data kostar ingenting takka vere ETag.
+- Roller: PIN-koden skil administrator frå andre på same eining, men all tilgang går gjennom GitHub-nøkkelen. Den som har nøkkelen, kan lese repoet direkte.
+- Validering skjer i kontrollsenteret og appen. Backup-sjekken på GitHub (kvar 3. time) er einaste kontroll på tenarsida.
+- Lageravvik mot førre teljing kan ikkje reknast ut før det finst ei tidlegare teljing i repoet.
+
+## Kode
+
+```
+index.html          skal
+css/app.css         utsjånad (lys og mørk)
+js/util.js          formatering
+js/data.js          reknekjerna: samanslåing, verdi, avvik, aktivitetslogg (rein, testa)
+js/gh.js            GitHub-klient med ETag og trygg skriving
+js/store.js         henting, tilstand, lagring, PIN
+js/ui.js            tabell, dialog, skuff, diagram, eksport
+js/main.js          ruter, sidemeny, hendingar, sanntid
+js/views/*.js       sidene
+tests/              node --test tests/*.test.mjs
+```
 
 ## Oppsett av GitHub Pages
 
