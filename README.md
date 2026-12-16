@@ -4,6 +4,15 @@ Administrasjonsdashbord for varetellinga. Det les og skriv same data som teljeap
 
 **Adresse:** https://kristoffertungesvik-stack.github.io/Tungesvik-Bygg-dashboard/
 
+## Installer som app
+
+Kontrollsenteret kan installerast som eigen app med ikonet «TB Kontroll» (mørkt ikon med måleur og søyler – teljeappen har det oransje t-ikonet):
+
+- **Android / Chrome / Edge:** «Installer som app» nedst i sidemenyen eller under Innstillingar → App, eller menyen ⋮ → «Installer app».
+- **iPhone / iPad:** Safari → Del → «Legg til på Heim-skjerm». Appen på heimeskjermen har eige lager, så første gong må du kople til på nytt (lim inn koplingslenkja frå teljeappen eller skriv nøkkelen) og skrive PIN-koden.
+
+`manifest.webmanifest` (snarvegar til Varer utan pris, Live og Avvik) og `sw.js` (skalet blir lagra så appen opnar raskt; dataa frå GitHub blir aldri lagra i service workeren). Auk `VER` i `sw.js` for å tømme lagra filer.
+
 ## Sidene
 
 | Side | Innhald |
@@ -56,6 +65,7 @@ Ved låsing blir dagens innkjøpspris frosen på kvar linje, slik appen òg gjer
 
 ```
 index.html          skal
+manifest.webmanifest, sw.js, ikon-*.png, apple-touch-icon.png, favicon-32.png   installerbar app
 css/app.css         utsjånad (lys og mørk)
 js/util.js          formatering
 js/data.js          reknekjerna: samanslåing, verdi, avvik, aktivitetslogg (rein, testa)

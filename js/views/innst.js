@@ -4,7 +4,7 @@ import {status as ghStatus} from '../gh.js';
 import {ik, kort, tom, dialog, toast} from '../ui.js';
 import {esc, heil, datoKl, sidan, num} from '../util.js';
 import {STANDARD_INNST} from '../data.js';
-import {teikn} from '../main.js';
+import {teikn, APP} from '../main.js';
 
 const ghL = (c, sti, t) => `<a href="https://github.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${sti}" target="_blank" rel="noopener">${t}</a>`;
 function punkt(k, tittel, tekst){ return `<div class="${k === 'ok' ? 'ok' : ''}"><span class="s-ik" style="${k === 'feil' ? 'background:var(--critical);color:#fff' : k === 'info' ? 'background:var(--info-t);color:var(--info-txt)' : ''}">${k === 'ok' ? '✓' : k === 'feil' ? '✕' : k === 'info' ? 'i' : '!'}</span><span><b>${tittel}</b>${tekst ? `<br><span class="muted liten">${tekst}</span>` : ''}</span></div>`; }
@@ -45,6 +45,9 @@ export const innst = {
           <dt>Tema</dt><dd><div class="seg" role="group" aria-label="Tema">${[['', 'Auto'], ['lys', 'Lyst'], ['mork', 'Mørkt']].map(([k, t]) => `<button data-act="tema" data-v="${k}" aria-pressed="${tema === k}">${t}</button>`).join('')}</div></dd>
           <dt>Oppdater kvar</dt><dd><div class="seg" role="group" aria-label="Oppdateringsintervall">${['10', '15', '30', '60'].map(k => `<button data-act="intervall" data-v="${k}" aria-pressed="${iv === k}">${k} s</button>`).join('')}</div></dd></dl>
           <p class="muted liten">Namn, tema og intervall gjeld berre denne eininga.</p>`)}
+      ${kort('App', APP.installert
+          ? `<p style="margin-top:0"><b class="gron-t">✓ Opna som installert app.</b> Ikonet «TB Kontroll» ligg på heimeskjermen eller i programlista.</p>`
+          : `<p style="margin-top:0">Installer kontrollsenteret som eigen app med ikon på heimeskjermen eller skrivebordet. Det opnar i eige vindauge og startar raskt, men treng nett for å hente tala.</p><button class="knapp pri lite" data-act="installer">${ik('last')}Installer som app</button>${APP.prompt || APP.ios ? '' : '<p class="muted liten">Ser du ikkje installer-valet, bruk menyen i nettlesaren (⋮ → «Installer app» / «Legg til på startskjermen»).</p>'}`)}
       ${kort('Kontrollgrenser', `<form id="grenser" class="grid g2" style="gap:0 12px">
           ${tal('standard', 'Høg mengd, stk/pk o.l.', i.storGrense.standard)}${tal('m', 'Høg mengd, lm', i.storGrense.m)}${tal('m2', 'Høg mengd, m²', i.storGrense.m2)}${tal('kg', 'Høg mengd, kg', i.storGrense.kg)}
           ${tal('storVerdi', 'Høg verdi per linje (kr)', i.storVerdi)}${tal('hogPris', 'Høg einingspris (kr)', i.hogPris)}${tal('stillstandMin', 'Stillstand etter (min)', i.stillstandMin)}</form>

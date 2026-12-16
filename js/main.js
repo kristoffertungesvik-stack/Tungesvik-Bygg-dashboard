@@ -97,7 +97,8 @@ function sidemeny(){
   $('#sidefot').innerHTML = `<div class="synk ${kl}"><span class="prikk"></span><span>${S.lagrar ? 'Lagrar …' : S.hentar ? 'Hentar …' : S.feil ? 'Fråkopla' : `Oppdatert ${klokke(S.sist)}`}</span></div>
     <div>${S.tellingar.length > 1 ? `<label class="vh" for="vel-telling">Varetelling</label><select class="inp" id="vel-telling" data-act="vel-telling" data-live="1" style="width:100%">${S.tellingar.map(t => `<option ${t === S.telling ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : `Telling <b>${esc(S.telling || '–')}</b>`}</div>
     <div>${esc(c.owner)}/${esc(c.repo)}${ghStatus.kvote != null ? ` · kvote ${heil(ghStatus.kvote)}` : ''}</div>
-    <div>Innlogga som <b>${esc(minNamn())}</b> · <button class="knapp lenkje lite" data-act="last">Lås</button></div>`;
+    <div>Innlogga som <b>${esc(minNamn())}</b> · <button class="knapp lenkje lite" data-act="last">Lås</button></div>
+    ${!APP.installert && (APP.prompt || APP.ios) ? `<button class="knapp lite" data-act="installer" style="justify-content:flex-start">${ik('last')}Installer som app</button>` : ''}`;
   $('#topp-hogre').innerHTML = `<button class="knapp lite" data-act="oppdater" ${S.hentar ? 'disabled' : ''}>${ik('oppdater')}Oppdater</button>`;
 }
 
@@ -116,7 +117,8 @@ function port(kva){
         <label class="felt">Data-repo<input id="k-r" value="${esc(app && app.repo || 'tungesvik-bygg-data')}" required></label>
         <label class="felt">Fine-grained nøkkel (Contents: Read and write)<input id="k-t" type="password" required></label>
         <button class="knapp pri" style="width:100%;min-height:44px">Kople til</button></form>
-      <p class="liten">Har du ein koplingslenkje frå appen (Oppsett → «Kople til dashbordet»), opne han på denne eininga i staden.</p>`);
+      <form id="kople-lenkje" autocomplete="off" style="margin-top:18px"><label class="felt">…eller lim inn koplingslenkja frå teljeappen (QR «Kople til telefon»)<input id="k-l" placeholder="https://…#kople=…" required></label>
+        <button class="knapp" style="width:100%;min-height:44px">Kople til med lenkja</button></form>`);
   }
   if (kva === 'ny-pin') return ramme(`<h1>Lag PIN-kode</h1><p>Kontrollsenteret viser innkjøpsprisar og kan endre data. Lag ein PIN-kode på 4–8 siffer som må skrivast inn på kvar ny eining.</p>
     <form id="pin-ny"><label class="felt">Ny PIN-kode<input id="p1" class="pin-inp" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" type="password" required></label><label class="felt">Gjenta PIN-koden<input id="p2" class="pin-inp" inputmode="numeric" maxlength="8" type="password" required></label><button class="knapp pri" style="width:100%;min-height:44px">Lagre PIN-kode</button></form>`);
@@ -129,6 +131,10 @@ document.addEventListener('submit', async e => {
   const f = e.target;
   if (f.id === 'kople-skjema'){
     lsSet(K.gh, {owner: $('#k-o').value.trim(), repo: $('#k-r').value.trim(), branch: 'main', dir: 'data'}); lsSet(K.tok, $('#k-t').value.trim());
+    S.R = null; S.feil = ''; teikn(); await hent({tving: true}); teikn();
+  }
+  if (f.id === 'kople-lenkje'){
+    if (!lesKople($('#k-l').value)) return toast('Fann ingen gyldig koplingskode i lenkja', true);
     S.R = null; S.feil = ''; teikn(); await hent({tving: true}); teikn();
   }
   if (f.id === 'pin-ny'){
@@ -151,6 +157,7 @@ const GLOBAL = {
   last: () => { lsSet(K.pin, null); S.pinOk = false; teikn(); },
   'kople-fra': async () => { if (!await dialog({tittel: 'Kople frå denne eininga?', tekst: 'Nøkkelen og PIN-koden blir fjerna frå denne nettlesaren. Data i repoet blir ikkje rørt.', ok: 'Kople frå', fare: true})) return; [K.gh, K.tok, K.pin].forEach(k => lsSet(k, null)); location.hash = ''; location.reload(); },
   'skuff-lukk': () => lukkSkuff(),
+  installer: () => installer(),
   'vel-telling': el => { lsSet(K.tell, el.value); S.treSha = ''; S.R = null; hent({tving: true}).then(() => teikn()); teikn(); }
 };
 function finnAct(el){
@@ -196,16 +203,31 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('online', () => hent().then(() => teikn({fraData: true})));
 lytt(() => sidemeny());
 
+/* ---------- installerbar app ---------- */
+export const APP = {prompt: null, installert: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+  ios: /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)};
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw', e)));
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP.prompt = e; sidemeny(); if (rute().side === 'innst') teikn(); });
+window.addEventListener('appinstalled', () => { APP.prompt = null; APP.installert = true; toast('Kontrollsenteret er installert som app'); sidemeny(); });
+export async function installer(){
+  if (APP.prompt){ APP.prompt.prompt(); const v = await APP.prompt.userChoice; APP.prompt = null; if (v.outcome === 'accepted') APP.installert = true; teikn(); return; }
+  await dialog({tittel: 'Installer som app', ok: 'OK', avbryt: 'Lukk', tekst: APP.ios
+    ? 'På iPhone og iPad: trykk <b>Del</b>-knappen i Safari og vel <b>Legg til på Heim-skjerm</b>.<br><br>Appen på heimeskjermen har eige lager, så første gong må du kople til på nytt: lim inn koplingslenkja frå teljeappen (QR «Kople til telefon») eller skriv inn nøkkelen, og så PIN-koden.'
+    : 'I Chrome eller Edge: opne menyen (⋮) og vel <b>Installer app</b> eller <b>Legg til på startskjermen</b>. På datamaskin finst det òg eit installer-ikon til høgre i adresselinja.'});
+}
+
 /* ---------- start ---------- */
-(function kopleFraLenkje(){
-  const m = /[#?&]kople=([A-Za-z0-9_\-+/=]+)/.exec(location.search + location.hash); if (!m) return;
+function lesKople(str){
+  const m = /[#?&]kople=([A-Za-z0-9_\-+/=]+)/.exec(String(str || '')); if (!m) return false;
   try{
     const bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), u = Uint8Array.from(bin, c => c.charCodeAt(0));
     const j = JSON.parse(new TextDecoder().decode(u));
-    if (j.o && j.r){ lsSet(K.gh, {owner: j.o, repo: j.r, branch: j.b || 'main', dir: j.d || 'data'}); if (j.t) lsSet(K.tok, j.t); if (j.id) lsSet(K.tell, String(j.id)); }
-  }catch(e){ console.warn('ugyldig koplingslenkje'); }
-  history.replaceState(null, '', location.pathname);
-})();
+    if (!(j.o && j.r && j.t)) return false;
+    lsSet(K.gh, {owner: j.o, repo: j.r, branch: j.b || 'main', dir: j.d || 'data'}); lsSet(K.tok, j.t); if (j.id) lsSet(K.tell, String(j.id));
+    return true;
+  }catch(e){ return false; }
+}
+if (lesKople(location.search + location.hash)) history.replaceState(null, '', location.pathname);
 const tema = lsRaw(K.tema); if (tema) document.documentElement.dataset.tema = tema;
 teikn();
 if (cfg()) hent({tving: true}).then(() => teikn());
