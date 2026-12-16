@@ -2,7 +2,7 @@
 
 Live-oversikt over varetellinga: kostverdi talt så langt, framdrift per seksjon og hall, tellarar og kven som tel kvar no, linjene som kjem inn, og ein eigen del for drift og tryggleik (backup, varsel, einingar og kva ein gjer om noko går gale).
 
-**Adresse:** https://kristoffertungesvik-stack.github.io/tungesvik-bygg-dashboard/
+**Adresse:** https://kristoffertungesvik-stack.github.io/Tungesvik-Bygg-dashboard/
 
 ## Tryggleik
 
